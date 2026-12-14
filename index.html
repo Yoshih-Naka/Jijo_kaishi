@@ -1,10 +1,23 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- ==========================================
+     【管理メモ】
+      修正履歴 2026.12.08 11:19 全体見直し、装飾CSS追加、"日野人健康体操"セクション挿入。
+      修正履歴 2026.12.14 崩れ防止・Safari安定表示、前日/当日自動バナー追加。
+     ・アクセス解析（GA4）：G-8KYDTENG0P 組み込み済み
+     ・将来、個人名を隠した URL にしたい場合：
+       GitHub 内で「Organization（団体用アカウント）」を無料作成して
+       リポジトリを移すと https://団体名.github.io/Jijo_kaishi/ にできます。
+     ・12/27 更新時のチェック：
+       1. 「2026年12月27日号」の ★★ 部分や感想を当日の内容に書き換える
+       2. 新しい写真を追加する場合は activity_202612.webp のように別名にする
+       3. 会場の YouTube 動画を載せる場合はコメントアウト部分の ID を差し替える
+     ========================================== -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>シニア体操クラブ オンライン会誌</title>
-  <link rel="icon" href="flyer.webp" type="image/webp">
+<link rel="icon" href="flyer.webp" type="image/webp">
 <link rel="apple-touch-icon" href="flyer.webp">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8KYDTENG0P"></script>
@@ -15,58 +28,250 @@
   gtag('config', 'G-8KYDTENG0P');
 </script>
 <style>
+  :root {
+    --bg-page: #f4f6f0;
+    --bg-card: #fffefa;
+    --bg-soft: #f7f9f2;
+    --border-soft: #dfe5d5;
+    --green-dark: #2f5233;
+    --green-accent: #4d7c0f;
+    --green-mid: #65a30d;
+    --text-main: #292524;
+    --text-muted: #57634d;
+    --orange-accent: #d97706;
+    --orange-bg: #fffbeb;
+    --orange-text: #78350f;
+    --base-font-size: 16px;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    font-size: var(--base-font-size);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html.font-large {
+    --base-font-size: 19px;
+  }
+
   body {
     margin: 0;
-    padding: 16px 12px 40px;
-    background: #f4f6f0;
-    color: #292524;
+    padding: 14px 12px 40px;
+    background: var(--bg-page);
+    color: var(--text-main);
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
     line-height: 1.85;
+    overflow-x: clip;
   }
+
   .magazine {
     max-width: 680px;
+    width: 100%;
     margin: 0 auto;
-    background: #fffefa;
-    border: 1px solid #dfe5d5;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
     border-radius: 14px;
-    padding: 22px 18px;
+    padding: 20px 18px 26px;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
   }
+
+  /* 前日・当日お知らせバナー */
+  .countdown-banner {
+    display: none;
+    margin: 0 0 18px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--orange-accent);
+    background: var(--orange-bg);
+    color: var(--orange-text);
+  }
+
+  .countdown-banner.is-visible {
+    display: block;
+  }
+
+  .countdown-banner.is-today {
+    border-color: var(--green-accent);
+    background: #eef6e4;
+    color: var(--green-dark);
+  }
+
+  .countdown-tag {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--orange-accent);
+    color: #ffffff;
+    margin-bottom: 6px;
+  }
+
+  .countdown-banner.is-today .countdown-tag {
+    background: var(--green-accent);
+  }
+
+  .countdown-title {
+    font-size: 1.18rem;
+    font-weight: bold;
+    line-height: 1.45;
+    margin: 0 0 4px;
+  }
+
+  .countdown-sub {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    margin: 0;
+    color: var(--text-main);
+  }
+
+  /* 上部ツールバー（文字サイズ・号切り替え） */
+  .top-controls {
+    background: var(--bg-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+  }
+
+  .controls-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .controls-label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--green-dark);
+  }
+
+  .font-toggle-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #ffffff;
+    border: 1px solid #cbd5c0;
+    border-radius: 8px;
+    padding: 3px;
+  }
+
+  .font-btn {
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    min-height: 36px;
+  }
+
+  .font-btn.is-active {
+    background: var(--green-dark);
+    color: #ffffff;
+  }
+
+  .issue-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .issue-tab {
+    flex: 1 1 auto;
+    min-width: 130px;
+    min-height: 46px;
+    padding: 8px 12px;
+    border: 2px solid #cbd5c0;
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--green-dark);
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .issue-tab:hover {
+    border-color: var(--green-accent);
+    background: #f0f5e8;
+  }
+
+  .issue-tab.is-active {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+    color: #ffffff;
+  }
+
+  .badge-latest {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--orange-accent);
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  /* 共通ヘッダー */
   .meta {
     font-size: 0.88rem;
-    color: #57634d;
+    color: var(--text-muted);
     margin-bottom: 4px;
   }
+
   .issue-date {
-    font-size: 0.92rem;
+    font-size: 0.96rem;
     font-weight: bold;
-    color: #2f5233;
-    margin: 0 0 10px;
+    color: var(--green-dark);
+    margin: 0 0 8px;
   }
+
   h1 {
     font-size: 1.4rem;
     line-height: 1.45;
-    color: #2f5233;
+    color: var(--green-dark);
     margin: 0 0 16px;
     padding-bottom: 12px;
-    border-bottom: 2px solid #dfe5d5;
+    border-bottom: 2px solid var(--border-soft);
   }
+
+  .subtitle {
+    font-size: 0.95rem;
+    font-weight: normal;
+    color: var(--text-muted);
+  }
+
   h2 {
     font-size: 1.18rem;
-    color: #2f5233;
+    color: var(--green-dark);
     margin: 28px 0 12px;
     padding-left: 10px;
-    border-left: 5px solid #4d7c0f;
+    border-left: 5px solid var(--green-accent);
   }
 
   .flyer-box {
     margin: 0 0 22px;
-    background: #f7f9f2;
+    background: var(--bg-soft);
     padding: 10px;
     border-radius: 10px;
-    border: 1px solid #dfe5d5;
+    border: 1px solid var(--border-soft);
     text-align: center;
   }
+
   .flyer-box img {
     display: block;
     width: 100%;
@@ -74,14 +279,25 @@
     border-radius: 6px;
   }
 
- .next-event {
+  /* 号ごとのパネル */
+  .issue-panel {
+    display: none;
+  }
+
+  .issue-panel.is-active {
+    display: block;
+  }
+
+  /* 次回開催のお知らせ（光が走る枠線） */
+  .next-event {
     position: relative;
     margin: 22px 0 28px;
-    padding: 21px 21px;
+    padding: 21px;
     border-radius: 12px;
     overflow: hidden;
     z-index: 0;
   }
+
   .next-event::before {
     content: "";
     position: absolute;
@@ -101,22 +317,25 @@
     animation: next-event-glow 4s linear infinite;
     z-index: -2;
   }
+
   .next-event::after {
     content: "";
     position: absolute;
     inset: 3px;
-    background: #fffbeb;
+    background: var(--orange-bg);
     border-radius: 9px;
     z-index: -1;
   }
+
   @keyframes next-event-glow {
     to {
       transform: translate(-50%, -50%) rotate(360deg);
     }
   }
+
   .next-event-label {
     display: inline-block;
-    background: #d97706;
+    background: var(--orange-accent);
     color: #ffffff;
     font-size: 0.95rem;
     font-weight: bold;
@@ -124,21 +343,24 @@
     border-radius: 6px;
     margin-bottom: 10px;
   }
+
   .next-event-title {
     font-size: 1.38rem;
     font-weight: bold;
     line-height: 1.45;
-    color: #78350f;
+    color: var(--orange-text);
     margin: 0 0 10px;
   }
+
   .next-event-time {
     display: inline-block;
     padding-left: 3.4em;
   }
+
   .next-event-detail {
     font-size: 1.08rem;
     line-height: 1.75;
-    color: #292524;
+    color: var(--text-main);
     margin: 0;
   }
 
@@ -146,13 +368,15 @@
     list-style: none;
     padding: 12px 16px;
     margin: 12px 0 16px;
-    background: #f7f9f2;
+    background: var(--bg-soft);
     border-radius: 8px;
-    border: 1px solid #dfe5d5;
+    border: 1px solid var(--border-soft);
   }
+
   .tips-list li {
     margin-bottom: 6px;
   }
+
   .tips-list li:last-child {
     margin-bottom: 0;
   }
@@ -160,21 +384,23 @@
   blockquote {
     margin: 16px 0;
     padding: 12px 16px;
-    background: #f7f9f2;
-    border-left: 4px solid #65a30d;
+    background: var(--bg-soft);
+    border-left: 4px solid var(--green-mid);
     border-radius: 0 8px 8px 0;
   }
 
   figure {
     margin: 18px 0;
   }
+
   figure img {
     display: block;
     width: 100%;
     height: auto;
     border-radius: 8px;
-    border: 1px solid #dfe5d5;
+    border: 1px solid var(--border-soft);
   }
+
   figcaption {
     font-size: 0.88rem;
     color: #57534e;
@@ -185,16 +411,48 @@
     width: 100%;
     aspect-ratio: 16 / 9;
     margin: 18px 0 8px;
+    border-radius: 8px;
+    overflow: hidden;
   }
+
   .video-wrap iframe {
+    display: block;
     width: 100%;
     height: 100%;
     border: 0;
-    border-radius: 8px;
   }
+
+  .video-placeholder {
+    width: 100%;
+    padding: 24px 16px;
+    background: #eef3e6;
+    border: 2px dashed #94a87d;
+    border-radius: 10px;
+    text-align: center;
+    color: var(--green-dark);
+    margin: 16px 0 8px;
+  }
+
+  .video-placeholder strong {
+    display: block;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+
   .video-caption {
     font-size: 0.85rem;
     color: #57534e;
+    margin-bottom: 12px;
+  }
+
+  .sample-banner {
+    background: #eef3e6;
+    border: 1px solid #c5d3b3;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: var(--green-dark);
+    margin-bottom: 16px;
   }
 
   .footer-note {
@@ -202,56 +460,183 @@
     padding-top: 14px;
     border-top: 1px dashed #cbd5c0;
     font-size: 0.85rem;
-    color: #57634d;
+    color: var(--text-muted);
     text-align: left;
+  }
+
+  @media (max-width: 480px) {
+    .magazine {
+      padding: 16px 14px 22px;
+    }
+    .issue-tab {
+      min-width: 100%;
+    }
+    .next-event-time {
+      padding-left: 0;
+    }
   }
 </style>
 </head>
 <body>
   <article class="magazine">
+
+    <!-- 前日・当日 自動お知らせバナー -->
+    <section class="countdown-banner" id="eventCountdownBanner" aria-live="polite">
+      <span class="countdown-tag" id="countdownTag">お知らせ</span>
+      <p class="countdown-title" id="countdownTitle"></p>
+      <p class="countdown-sub" id="countdownSub"></p>
+    </section>
+
+    <!-- 最上部：シニア向け 号切り替えタブ＆文字サイズ調整 -->
+    <section class="top-controls" aria-label="表示の切り替え">
+      <div class="controls-header">
+        <span class="controls-label">会誌の号をえらぶ（タップで切り替え）</span>
+        <div class="font-toggle-group" role="group" aria-label="文字の大きさ">
+          <button type="button" class="font-btn is-active" data-size="normal" aria-pressed="true">文字：ふつう</button>
+          <button type="button" class="font-btn" data-size="large" aria-pressed="false">文字：大きめ</button>
+        </div>
+      </div>
+      <nav class="issue-tabs" aria-label="バックナンバー一覧">
+        <button type="button" class="issue-tab is-active" data-issue="2026-12" data-date="2026年12月27日(日)" data-target-date="2026-12-27" aria-selected="true">
+          <span class="badge-latest">最新</span> 2026年12月号
+        </button>
+        <button type="button" class="issue-tab" data-issue="2026-11" data-date="2026年11月22日(日)" data-target-date="2026-11-22" aria-selected="false">
+          2026年11月号
+        </button>
+        <button type="button" class="issue-tab" data-issue="2026-10" data-date="2026年10月25日(日)" aria-selected="false">
+          2026年10月号
+        </button>
+      </nav>
+    </section>
+
+    <!-- 共通：先頭部分 -->
     <div class="meta">自助グループ シニア体操クラブ オンライン会誌</div>
-    <p class="issue-date">2026年11月22日(日)</p>
-    <h1>シニア体操クラブ 活動レポート<br><span style="font-size:0.95rem; font-weight:normal; color:#57634d;">〜自分で元気を保つための場〜</span></h1>
+    <p class="issue-date" id="current-issue-date">2026年12月27日(日)</p>
+    <h1>シニア体操クラブ 活動レポート<br><span class="subtitle">〜自分で元気を保つための場〜</span></h1>
 
     <div class="flyer-box">
       <img src="flyer.webp" alt="自助グループ シニア体操クラブ 〜自分で元気を保つための場〜 チラシイメージ">
     </div>
 
-    <section class="next-event" aria-label="次回開催予告">
-      <div class="next-event-label">次回開催のお知らせ</div>
-      <p class="next-event-title">
-        次回: 12月27日(日)<br>
-        <span class="next-event-time">14:00 ～ 15:30</span>
-      </p>
-      <p class="next-event-detail">
-        <strong>会場:</strong> 福祉カフェ・リハビリサロン 1階<br>
-        <strong>内容：</strong>みんなで楽しく！健幸貯筋体操とおしゃべり<br>
-        <strong>ひとこと：</strong>無理なくご自身のペースで参加できます。初めての方も大歓迎です！
-      </p>
-    </section>
+    <!-- ==========================================
+         2026年12月27日号（最新号：12/27開催・2027年1月予告）
+         ========================================== -->
+    <div class="issue-panel is-active" id="issue-2026-12">
+      <section class="next-event" aria-label="次回開催予告">
+        <div class="next-event-label">次回開催のお知らせ</div>
+        <p class="next-event-title">
+          次回: 2027年 1月24日(日)<br>
+          <span class="next-event-time">14:00 ～ 15:30</span>
+        </p>
+        <p class="next-event-detail">
+          <strong>会場:</strong> 福祉カフェ・リハビリサロン 1階<br>
+          <strong>内容：</strong>みんなで楽しく！健幸貯筋体操・リズム体操とおしゃべり<br>
+          <strong>ひとこと：</strong>無理なくご自身のペースで参加できます。初めての方も若い方も大歓迎です！
+        </p>
+      </section>
 
-    <h2>今回の活動ふりかえり</h2>
-    <p>先日はお忙しい中、ご参加いただきありがとうございました。みんなで声をかけ合いながら楽しくからだを動かし、笑顔あふれるひとときになりました。</p>
-    <ul class="tips-list">
-      <li>① カレンダーに体操した日はチェックする（複数の方より）</li>
-      <li>② 毎日やろうと思わず義務感をなくす</li>
-      <li>③ 体操をしない日が出ても気にしない</li>
-    </ul>
-    <p>などでした。皆さんはいかがですか？参考にしてみて下さい。</p>
+      <h2>今回の活動ふりかえり</h2>
+      <p>2026年年末のお忙しい中、ご参加いただきありがとうございました。行き届かないことも多かったですが、ここまでで3回目となり、6か月の折り返しまで来ました。</p>
+      <ul class="tips-list">
+        <!-- ★ 12/27 当日の振り返りポイントに書き換え予定 ★ -->
+        <li>★★① カレンダーに体操した日はチェックする（複数の方より）</li>
+        <li>★★② 毎日やろうと思わず義務感をなくす</li>
+        <li>★★③ 体操をしない日が出ても気にしない</li>
+      </ul>
+      <p>などでした。皆さんはいかがですか？年末年始は美味しいものをたくさん食べる時期。無理のない範囲でしっかり体を動かしましょう。</p>
 
-    <blockquote>
-      「体操で左右の筋肉を使うと、使う筋肉が違うのでよい」「体操をした日は冷蔵庫のカレンダーにチェック」「マラソンの練習が3日坊主で罪悪感だったが今日のお話で勇気づけられた」「毎日できなくても気にしない」というお声もいただきました。<br>
-      自分にご褒美をあげてやる気アップという参加者からは、お菓子をみなさんにいただきました。感謝!!
-    </blockquote>
+      <blockquote>
+        <!-- ★ 12/27 当日の参加者コメントに書き換え予定 ★ -->
+        「体操で左右の筋肉を使うと、使う筋肉が違うのでよい」「体操をした日は冷蔵庫のカレンダーにチェック」「マラソンの練習が3日坊主で罪悪感だったが今日のお話で勇気づけられた」「毎日できなくても気にしない」というお声もいただきました。<br>
+        自分にご褒美をあげてやる気アップという参加者からは、お菓子をみなさんにいただきました。感謝!!
+      </blockquote>
 
-    <h2>会場の様子 2026.10 </h2>
-    <figure>
-      <img src="activity.webp" alt="体操クラブの様子">
-      <figcaption>体操の様子</figcaption>
-    </figure>
+      <h2>会場の様子 2026.12</h2>
+      <figure>
+        <!-- ★ 新しい写真を追加したら src="activity_202612.webp" のように変更 ★ -->
+        <img src="activity.webp" alt="12月の体操クラブの様子">
+        <figcaption>当日の体操の様子</figcaption>
+      </figure>
 
+      <!-- ★ 12/27 会場の YouTube 動画を載せるときは、下の仮枠を消して iframe のコメントを外す ★ -->
+      <div class="video-placeholder">
+        <strong>ここに会場の YouTube 動画（約30秒）を埋め込みます</strong>
+        <span>YouTube に動画をアップしたら、下のコメントアウトを外して「動画ID」を差し替えてください。</span>
+      </div>
+      <!--
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/ここに動画ID"
+          title="12月27日 会場の体操の様子"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="video-caption">動画：12月27日 会場での体操の様子</div>
+      -->
+    </div>
+
+    <!-- ==========================================
+         2026年11月22日号（過去号：現行本番の内容をそのまま保持）
+         ========================================== -->
+    <div class="issue-panel" id="issue-2026-11">
+      <section class="next-event" aria-label="次回開催予告">
+        <div class="next-event-label">次回開催のお知らせ</div>
+        <p class="next-event-title">
+          次回: 12月27日(日)<br>
+          <span class="next-event-time">14:00 ～ 15:30</span>
+        </p>
+        <p class="next-event-detail">
+          <strong>会場:</strong> 福祉カフェ・リハビリサロン 1階<br>
+          <strong>内容：</strong>みんなで楽しく！健幸貯筋体操・リズム体操とおしゃべり<br>
+          <strong>ひとこと：</strong>無理なくご自身のペースで参加できます。初めての方も若い方も大歓迎です！
+        </p>
+      </section>
+
+      <h2>今回の活動ふりかえり</h2>
+      <p>先日はお忙しい中、ご参加いただきありがとうございました。みんなで声をかけ合いながら楽しくからだを動かし、笑顔あふれるひとときになりました。</p>
+      <ul class="tips-list">
+        <li>① カレンダーに体操した日はチェックする（複数の方より）</li>
+        <li>② 毎日やろうと思わず義務感をなくす</li>
+        <li>③ 体操をしない日が出ても気にしない</li>
+      </ul>
+      <p>などでした。皆さんはいかがですか？参考にしてみて下さい。</p>
+
+      <blockquote>
+        「体操で左右の筋肉を使うと、使う筋肉が違うのでよい」「体操をした日は冷蔵庫のカレンダーにチェック」「マラソンの練習が3日坊主で罪悪感だったが今日のお話で勇気づけられた」「毎日できなくても気にしない」というお声もいただきました。<br>
+        自分にご褒美をあげてやる気アップという参加者からは、お菓子をみなさんにいただきました。感謝!!
+      </blockquote>
+
+      <h2>会場の様子 2026.10</h2>
+      <figure>
+        <img src="activity.webp" alt="体操クラブの様子">
+        <figcaption>体操の様子</figcaption>
+      </figure>
+    </div>
+
+    <!-- ==========================================
+         2026年10月25日号（過去号のサンプル）
+         ========================================== -->
+    <div class="issue-panel" id="issue-2026-10">
+      <div class="sample-banner">
+        ※ こちらは過去号（第1回・10月25日号）の表示サンプルです。実際の10月の記録があればここに入れます。
+      </div>
+
+      <h2>10月の活動ふりかえり（テーマ：首）</h2>
+      <p>第1回目の開催として「首」をテーマにセルフケアと簡単な体操を行いました。初回から和やかな雰囲気で、体操後のおしゃべりも弾みました。</p>
+
+      <figure>
+        <img src="activity.webp" alt="10月の体操クラブの様子">
+        <figcaption>初回（2026年10月25日）の会場の様子</figcaption>
+      </figure>
+    </div>
+
+    <!-- ==========================================
+         共通：日野市 YouTube ＆ 最後の案内チラシ（全号で固定）
+         ========================================== -->
     <h2>おうちで一緒に！体操動画</h2>
     <p>次回までのあいだ、ご自宅でも無理のない範囲でからだを動かしてみましょう。</p>
+
     <div class="video-wrap">
       <iframe
         src="https://www.youtube.com/embed/n8VlKRMtagU"
@@ -262,6 +647,17 @@
     </div>
     <div class="video-caption">動画：ひの健幸貯筋体操（日野市広報）</div>
 
+    <!-- ※ショート版（約4分）にする場合は erJnFlDb7HI を oXg4KQP7rPo に変更 -->
+    <div class="video-wrap">
+      <iframe
+        src="https://www.youtube.com/embed/erJnFlDb7HI"
+        title="日野人げんき！体操"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="video-caption">動画：日野人げんき！体操（東京都日野市公式）</div>
+
     <div class="footer-note">
       ※ 個人情報は掲載せず、安心してご覧いただけるよう運用しています。
     </div>
@@ -270,5 +666,107 @@
       <img src="Chirashi.webp" alt="自助グループ シニア体操クラブ 〜自分で元気を保つための場〜 チラシイメージ">
     </div>
   </article>
+
+<script>
+  (function () {
+    var tabs = document.querySelectorAll('.issue-tab');
+    var panels = document.querySelectorAll('.issue-panel');
+    var dateEl = document.getElementById('current-issue-date');
+    var fontBtns = document.querySelectorAll('.font-btn');
+    var rootEl = document.documentElement;
+
+    var bannerEl = document.getElementById('eventCountdownBanner');
+    var bannerTagEl = document.getElementById('countdownTag');
+    var bannerTitleEl = document.getElementById('countdownTitle');
+    var bannerSubEl = document.getElementById('countdownSub');
+
+    function getDayDiffFromToday(targetDateStr) {
+      if (!targetDateStr) return null;
+      var parts = targetDateStr.split('-');
+      if (parts.length !== 3) return null;
+      var y = parseInt(parts[0], 10);
+      var m = parseInt(parts[1], 10) - 1;
+      var d = parseInt(parts[2], 10);
+      var targetMidnight = new Date(y, m, d).getTime();
+
+      var now = new Date();
+      var todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      return Math.round((targetMidnight - todayMidnight) / 86400000);
+    }
+
+    function updateCountdownBanner(tab) {
+      if (!bannerEl || !tab) return;
+      var targetDateStr = tab.getAttribute('data-target-date');
+      var diff = getDayDiffFromToday(targetDateStr);
+
+      bannerEl.classList.remove('is-visible', 'is-today');
+
+      if (diff === 1) {
+        bannerEl.classList.add('is-visible');
+        bannerTagEl.textContent = '前日のお知らせ';
+        bannerTitleEl.textContent = '明日、体操教室だよ！';
+        bannerSubEl.textContent = '14:00 ～ 15:30 ／ 福祉カフェ・リハビリサロン 1階でお待ちしています。';
+      } else if (diff === 0) {
+        bannerEl.classList.add('is-visible', 'is-today');
+        bannerTagEl.textContent = '本日開催';
+        bannerTitleEl.textContent = '今日が体操教室の日だよ！';
+        bannerSubEl.textContent = '14:00 ～ 15:30 ／ 福祉カフェ・リハビリサロン 1階。気をつけてお越しください！';
+      }
+    }
+
+    function activateLazyIframes(panel) {
+      var iframes = panel.querySelectorAll('iframe[data-src]');
+      iframes.forEach(function (iframe) {
+        if (!iframe.getAttribute('src')) {
+          iframe.setAttribute('src', iframe.getAttribute('data-src'));
+        }
+      });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var targetId = 'issue-' + tab.getAttribute('data-issue');
+        var targetDate = tab.getAttribute('data-date');
+
+        tabs.forEach(function (t) {
+          var active = (t === tab);
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        panels.forEach(function (panel) {
+          var isTarget = (panel.id === targetId);
+          panel.classList.toggle('is-active', isTarget);
+          if (isTarget) {
+            activateLazyIframes(panel);
+          }
+        });
+
+        if (dateEl && targetDate) {
+          dateEl.textContent = targetDate;
+        }
+
+        updateCountdownBanner(tab);
+      });
+    });
+
+    fontBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var size = btn.getAttribute('data-size');
+        var isLarge = (size === 'large');
+        rootEl.classList.toggle('font-large', isLarge);
+
+        fontBtns.forEach(function (b) {
+          var active = (b === btn);
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      });
+    });
+
+    var initialActiveTab = document.querySelector('.issue-tab.is-active');
+    updateCountdownBanner(initialActiveTab);
+  })();
+</script>
 </body>
 </html>
