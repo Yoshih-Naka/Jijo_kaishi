@@ -5,14 +5,16 @@
      【管理メモ】
       修正履歴 2026.12.08 11:19 全体見直し、装飾CSS追加、"日野人健康体操"セクション挿入。
       修正履歴 2026.12.14 崩れ防止・Safari安定表示、前日/当日自動バナー追加。
+      修正履歴 2026.12.18 12月号下書き削除、縦型動画用CSSを標準追加、10月号にYouTube縦型動画(4Uk3sTVQfTs)を組込。
      ・アクセス解析（GA4）：G-8KYDTENG0P 組み込み済み
      ・将来、個人名を隠した URL にしたい場合：
        GitHub 内で「Organization（団体用アカウント）」を無料作成して
        リポジトリを移すと https://団体名.github.io/Jijo_kaishi/ にできます。
      ・12/27 更新時のチェック：
-       1. 「2026年12月27日号」の ★★ 部分や感想を当日の内容に書き換える
+       1. 「2026年12月27日号」の活動ふりかえり・感想を当日の内容に書き換える
        2. 新しい写真を追加する場合は activity_202612.webp のように別名にする
        3. 会場の YouTube 動画を載せる場合はコメントアウト部分の ID を差し替える
+          （縦型動画なら video-wrap と video-caption に is-vertical を付ける）
      ========================================== -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -407,6 +409,7 @@
     margin-top: 6px;
   }
 
+  /* 動画枠（標準：横型16:9） */
   .video-wrap {
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -420,6 +423,13 @@
     width: 100%;
     height: 100%;
     border: 0;
+  }
+
+  /* 縦型動画（YouTubeショート・9:16）用の標準クラス（横型16:9には影響しない） */
+  .video-wrap.is-vertical {
+    max-width: 340px;
+    aspect-ratio: 9 / 16;
+    margin: 18px auto 8px;
   }
 
   .video-placeholder {
@@ -443,6 +453,11 @@
     font-size: 0.85rem;
     color: #57534e;
     margin-bottom: 12px;
+  }
+
+  /* 縦型動画の下に添えるキャプションを中央揃えにする */
+  .video-caption.is-vertical {
+    text-align: center;
   }
 
   .sample-banner {
@@ -536,20 +551,7 @@
       </section>
 
       <h2>今回の活動ふりかえり</h2>
-      <p>2026年年末のお忙しい中、ご参加いただきありがとうございました。行き届かないことも多かったですが、ここまでで3回目となり、6か月の折り返しまで来ました。</p>
-      <ul class="tips-list">
-        <!-- ★ 12/27 当日の振り返りポイントに書き換え予定 ★ -->
-        <li>★★① カレンダーに体操した日はチェックする（複数の方より）</li>
-        <li>★★② 毎日やろうと思わず義務感をなくす</li>
-        <li>★★③ 体操をしない日が出ても気にしない</li>
-      </ul>
-      <p>などでした。皆さんはいかがですか？年末年始は美味しいものをたくさん食べる時期。無理のない範囲でしっかり体を動かしましょう。</p>
-
-      <blockquote>
-        <!-- ★ 12/27 当日の参加者コメントに書き換え予定 ★ -->
-        「体操で左右の筋肉を使うと、使う筋肉が違うのでよい」「体操をした日は冷蔵庫のカレンダーにチェック」「マラソンの練習が3日坊主で罪悪感だったが今日のお話で勇気づけられた」「毎日できなくても気にしない」というお声もいただきました。<br>
-        自分にご褒美をあげてやる気アップという参加者からは、お菓子をみなさんにいただきました。感謝!!
-      </blockquote>
+      <!-- 下書き削除 -->
 
       <h2>会場の様子 2026.12</h2>
       <figure>
@@ -559,6 +561,7 @@
       </figure>
 
       <!-- ★ 12/27 会場の YouTube 動画を載せるときは、下の仮枠を消して iframe のコメントを外す ★ -->
+      <!-- ★ 縦型動画の場合は class="video-wrap is-vertical" と class="video-caption is-vertical" を使用 ★ -->
       <div class="video-placeholder">
         <strong>ここに会場の YouTube 動画（約30秒）を埋め込みます</strong>
         <span>YouTube に動画をアップしたら、下のコメントアウトを外して「動画ID」を差し替えてください。</span>
@@ -615,12 +618,19 @@
     </div>
 
     <!-- ==========================================
-         2026年10月25日号（過去号のサンプル）
+         2026年10月25日号（縦型YouTube動画を標準クラスで配置）
          ========================================== -->
     <div class="issue-panel" id="issue-2026-10">
-      <div class="sample-banner">
-        ※ こちらは過去号（第1回・10月25日号）の表示サンプルです。実際の10月の記録があればここに入れます。
+      <!-- 縦型動画（9:16・中央寄せ・タブ切替時の遅延読み込み対応） -->
+      <div class="video-wrap is-vertical">
+        <iframe
+          data-src="https://www.youtube.com/embed/4Uk3sTVQfTs"
+          title="2026.10.25 シニア体操クラブ_リズム体操"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
       </div>
+      <div class="video-caption is-vertical">動画：2026年10月25日 シニア体操クラブ リズム体操</div>
 
       <h2>10月の活動ふりかえり（テーマ：首）</h2>
       <p>第1回目の開催として「首」をテーマにセルフケアと簡単な体操を行いました。初回から和やかな雰囲気で、体操後のおしゃべりも弾みました。</p>
