@@ -6,6 +6,7 @@
       修正履歴 2026.12.08 11:19 全体見直し、装飾CSS追加、"日野人健康体操"セクション挿入。
       修正履歴 2026.12.14 崩れ防止・Safari安定表示、前日/当日自動バナー追加。
       修正履歴 2026.12.18 12月号下書き削除、縦型動画用CSSを標準追加、10月号にYouTube縦型動画(4Uk3sTVQfTs)を組込。
+      修正履歴 2026.12.21 前日/当日バナーを全タブ共通＆4開催日（12/27, 1/24, 2/28, 3/28）対応に変更。
      ・アクセス解析（GA4）：G-8KYDTENG0P 組み込み済み
      ・将来、個人名を隠した URL にしたい場合：
        GitHub 内で「Organization（団体用アカウント）」を無料作成して
@@ -495,7 +496,7 @@
 <body>
   <article class="magazine">
 
-    <!-- 前日・当日 自動お知らせバナー -->
+    <!-- 前日・当日 自動お知らせバナー（全タブ共通・指定開催日ベース） -->
     <section class="countdown-banner" id="eventCountdownBanner" aria-live="polite">
       <span class="countdown-tag" id="countdownTag">お知らせ</span>
       <p class="countdown-title" id="countdownTitle"></p>
@@ -518,7 +519,7 @@
         <button type="button" class="issue-tab" data-issue="2026-11" data-date="2026年11月22日(日)" data-target-date="2026-11-22" aria-selected="false">
           2026年11月号
         </button>
-        <button type="button" class="issue-tab" data-issue="2026-10" data-date="2026年10月25日(日)" aria-selected="false">
+        <button type="button" class="issue-tab" data-issue="2026-10" data-date="2026年10月25日(日)" data-target-date="2026-10-25" aria-selected="false">
           2026年10月号
         </button>
       </nav>
@@ -679,6 +680,13 @@
 
 <script>
   (function () {
+    var EVENT_DATES = [
+      '2026-12-27',
+      '2027-01-24',
+      '2027-02-28',
+      '2027-03-28'
+    ];
+
     var tabs = document.querySelectorAll('.issue-tab');
     var panels = document.querySelectorAll('.issue-panel');
     var dateEl = document.getElementById('current-issue-date');
@@ -704,19 +712,26 @@
       return Math.round((targetMidnight - todayMidnight) / 86400000);
     }
 
-    function updateCountdownBanner(tab) {
-      if (!bannerEl || !tab) return;
-      var targetDateStr = tab.getAttribute('data-target-date');
-      var diff = getDayDiffFromToday(targetDateStr);
+    function updateCountdownBanner() {
+      if (!bannerEl) return;
+
+      var matchedDiff = null;
+      for (var i = 0; i < EVENT_DATES.length; i++) {
+        var diff = getDayDiffFromToday(EVENT_DATES[i]);
+        if (diff === 0 || diff === 1) {
+          matchedDiff = diff;
+          break;
+        }
+      }
 
       bannerEl.classList.remove('is-visible', 'is-today');
 
-      if (diff === 1) {
+      if (matchedDiff === 1) {
         bannerEl.classList.add('is-visible');
         bannerTagEl.textContent = '前日のお知らせ';
         bannerTitleEl.textContent = '明日、体操クラブだよ！';
         bannerSubEl.textContent = '14:00 ～ 15:30 ／ 福祉カフェ・リハビリサロン 1階でお待ちしています。';
-      } else if (diff === 0) {
+      } else if (matchedDiff === 0) {
         bannerEl.classList.add('is-visible', 'is-today');
         bannerTagEl.textContent = '本日開催';
         bannerTitleEl.textContent = '今日が体操クラブの日だよ！';
@@ -756,7 +771,7 @@
           dateEl.textContent = targetDate;
         }
 
-        updateCountdownBanner(tab);
+        updateCountdownBanner();
       });
     });
 
@@ -774,8 +789,7 @@
       });
     });
 
-    var initialActiveTab = document.querySelector('.issue-tab.is-active');
-    updateCountdownBanner(initialActiveTab);
+    updateCountdownBanner();
   })();
 </script>
 </body>
