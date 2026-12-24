@@ -7,6 +7,7 @@
       修正履歴 2026.12.14 崩れ防止・Safari安定表示、前日/当日自動バナー追加。
       修正履歴 2026.12.18 12月号下書き削除、縦型動画用CSSを標準追加、10月号にYouTube縦型動画(4Uk3sTVQfTs)を組込。
       修正履歴 2026.12.21 前日/当日バナーを全タブ共通＆4開催日（12/27, 1/24, 2/28, 3/28）対応に変更。
+      修正履歴 2026.12.24 検索対策（meta description / canonical / OGP / JSON-LD 構造化データ）を追加。
      ・アクセス解析（GA4）：G-8KYDTENG0P 組み込み済み
      ・将来、個人名を隠した URL にしたい場合：
        GitHub 内で「Organization（団体用アカウント）」を無料作成して
@@ -19,9 +20,39 @@
      ========================================== -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>シニア体操クラブ オンライン会誌</title>
+<title>シニア体操クラブ オンライン会誌｜東京都日野市 自助グループ活動レポート</title>
+<meta name="description" content="東京都日野市の自助グループ「シニア体操クラブ」のオンライン会誌。活動ふりかえり、次回開催案内（福祉カフェ・リハビリサロン1階）、日野市の体操動画やバックナンバーを掲載しています。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yoshih-naka.github.io/Jijo_kaishi/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="シニア体操クラブ オンライン会誌">
+<meta property="og:title" content="シニア体操クラブ オンライン会誌｜東京都日野市 自助グループ活動レポート">
+<meta property="og:description" content="東京都日野市の自助グループ「シニア体操クラブ」のオンライン会誌。活動レポート・次回開催案内・体操動画を掲載。">
+<meta property="og:url" content="https://yoshih-naka.github.io/Jijo_kaishi/">
+<meta property="og:image" content="https://yoshih-naka.github.io/Jijo_kaishi/flyer.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="flyer.webp" type="image/webp">
 <link rel="apple-touch-icon" href="flyer.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Periodical",
+  "name": "シニア体操クラブ オンライン会誌",
+  "alternateName": "自助グループ シニア体操クラブ 活動レポート",
+  "url": "https://yoshih-naka.github.io/Jijo_kaishi/",
+  "inLanguage": "ja",
+  "description": "東京都日野市の自助グループ「シニア体操クラブ」のオンライン会誌。健幸貯筋体操やリズム体操の活動記録と次回開催案内。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "シニア体操クラブ（自助グループ）",
+    "areaServed": {
+      "@type": "City",
+      "name": "日野市"
+    }
+  }
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8KYDTENG0P"></script>
 <script>
@@ -526,7 +557,7 @@
     </section>
 
     <!-- 共通：先頭部分 -->
-    <div class="meta">自助グループ シニア体操クラブ オンライン会誌</div>
+    <div class="meta">自助グループ シニア体操クラブ オンライン会誌（東京都日野市）</div>
     <p class="issue-date" id="current-issue-date">2026年12月27日(日)</p>
     <h1>シニア体操クラブ 活動レポート<br><span class="subtitle">〜自分で元気を保つための場〜</span></h1>
 
