@@ -8,15 +8,11 @@
       修正履歴 2026.12.18 12月号下書き削除、縦型動画用CSSを標準追加、10月号にYouTube縦型動画(4Uk3sTVQfTs)を組込。
       修正履歴 2026.12.21 前日/当日バナーを全タブ共通＆4開催日（12/27, 1/24, 2/28, 3/28）対応に変更。
       修正履歴 2026.12.24 検索対策（meta description / canonical / OGP / JSON-LD 構造化データ）を追加。
+      修正履歴 2026.12.27 各号の整体図（10_2026_kubi.jpg / 11_2026_kata.jpg / 12_2026_koshi.jpg）へ差し替え、日野人動画をショート版（oXg4KQP7rPo）へ更新。
      ・アクセス解析（GA4）：G-8KYDTENG0P 組み込み済み
      ・将来、個人名を隠した URL にしたい場合：
        GitHub 内で「Organization（団体用アカウント）」を無料作成して
        リポジトリを移すと https://団体名.github.io/Jijo_kaishi/ にできます。
-     ・12/27 更新時のチェック：
-       1. 「2026年12月27日号」の活動ふりかえり・感想を当日の内容に書き換える
-       2. 新しい写真を追加する場合は activity_202612.webp のように別名にする
-       3. 会場の YouTube 動画を載せる場合はコメントアウト部分の ID を差し替える
-          （縦型動画なら video-wrap と video-caption に is-vertical を付ける）
      ========================================== -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -441,6 +437,34 @@
     margin-top: 6px;
   }
 
+  /* 整体図＆解説カード */
+  .selfcare-card {
+    margin: 18px 0 24px;
+    padding: 14px 16px 16px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border-soft);
+    border-left: 5px solid var(--green-accent);
+    border-radius: 12px;
+  }
+
+  .selfcare-card figure {
+    margin: 0 0 12px;
+  }
+
+  .selfcare-title {
+    font-size: 1.08rem;
+    font-weight: bold;
+    color: var(--green-dark);
+    margin: 0 0 6px;
+  }
+
+  .selfcare-text {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-main);
+    margin: 0;
+  }
+
   /* 動画枠（標準：横型16:9） */
   .video-wrap {
     width: 100%;
@@ -582,37 +606,16 @@
         </p>
       </section>
 
-      <h2>今回の活動ふりかえり</h2>
-      <!-- 下書き削除 -->
-
-      <h2>会場の様子 2026.12</h2>
-      <figure>
-        <!-- ★ 新しい写真を追加したら src="activity_202612.webp" のように変更 ★ -->
-        <img src="activity.webp" alt="12月の体操クラブの様子">
-        <figcaption>当日の体操の様子</figcaption>
-      </figure>
-
-      <!-- ★ 12/27 会場の YouTube 動画を載せるときは、下の仮枠を消して iframe のコメントを外す ★ -->
-      <!-- ★ 縦型動画の場合は class="video-wrap is-vertical" と class="video-caption is-vertical" を使用 ★ -->
-      <div class="video-placeholder">
-        <strong>ここに会場の YouTube 動画（約30秒）を埋め込みます</strong>
-        <span>YouTube に動画をアップしたら、下のコメントアウトを外して「動画ID」を差し替えてください。</span>
-      </div>
-      <!--
-      <div class="video-wrap">
-        <iframe
-          src="https://www.youtube.com/embed/ここに動画ID"
-          title="12月27日 会場の体操の様子"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="video-caption">動画：12月27日 会場での体操の様子</div>
-      -->
+      <section class="selfcare-card" aria-label="12月号 整体図と解説">
+        <figure>
+          <img src="12_2026_koshi.jpg" alt="12月号 整体図（腰のケア）">
+        </figure>
+        <p class="selfcare-text">おへそから指四本分外側を押していきます。腰の痛みが軽減されます</p>
+      </section>
     </div>
 
     <!-- ==========================================
-         2026年11月22日号（過去号：現行本番の内容をそのまま保持）
+         2026年11月22日号（過去号：現行本番の内容を保持・整体図へ差し替え）
          ========================================== -->
     <div class="issue-panel" id="issue-2026-11">
       <section class="next-event" aria-label="次回開催予告">
@@ -642,15 +645,16 @@
         自分にご褒美をあげてやる気アップという参加者からは、お菓子をみなさんにいただきました。感謝!!
       </blockquote>
 
-      <h2>会場の様子 2026.10</h2>
-      <figure>
-        <img src="activity.webp" alt="体操クラブの様子">
-        <figcaption>体操の様子</figcaption>
-      </figure>
+      <section class="selfcare-card" aria-label="11月号 整体図と解説">
+        <figure>
+          <img src="11_2026_kata.jpg" alt="11月号 整体図（小胸筋・肩のケア）">
+        </figure>
+        <p class="selfcare-text">小胸筋を押さえながら鼻で深呼吸を10回します。小胸筋が緩むことにより肩のこりが軽減します</p>
+      </section>
     </div>
 
     <!-- ==========================================
-         2026年10月25日号（縦型YouTube動画を標準クラスで配置）
+         2026年10月25日号（縦型YouTube動画を標準クラスで配置・整体図へ差し替え）
          ========================================== -->
     <div class="issue-panel" id="issue-2026-10">
       <!-- 縦型動画（9:16・中央寄せ・タブ切替時の遅延読み込み対応） -->
@@ -667,10 +671,13 @@
       <h2>10月の活動ふりかえり（テーマ：首）</h2>
       <p>第1回目の開催として「首」をテーマにセルフケアと簡単な体操を行いました。初回から和やかな雰囲気で、体操後のおしゃべりも弾みました。</p>
 
-      <figure>
-        <img src="activity.webp" alt="10月の体操クラブの様子">
-        <figcaption>初回（2026年10月25日）の会場の様子</figcaption>
-      </figure>
+      <section class="selfcare-card" aria-label="10月号 整体図と解説">
+        <figure>
+          <img src="10_2026_kubi.jpg" alt="10月号 整体図（手首・前腕のストレッチ）">
+        </figure>
+        <p class="selfcare-title">手首・前腕のストレッチ</p>
+        <p class="selfcare-text">手や腕の緊張を緩め肩の力を抜きやすくします</p>
+      </section>
     </div>
 
     <!-- ==========================================
@@ -689,16 +696,15 @@
     </div>
     <div class="video-caption">動画：ひの健幸貯筋体操（日野市広報）</div>
 
-    <!-- ※ショート版（約4分）にする場合は erJnFlDb7HI を oXg4KQP7rPo に変更 -->
     <div class="video-wrap">
       <iframe
-        src="https://www.youtube.com/embed/erJnFlDb7HI"
-        title="日野人げんき！体操"
+        src="https://www.youtube.com/embed/oXg4KQP7rPo"
+        title="日野人げんき！体操（ショート版）"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen>
       </iframe>
     </div>
-    <div class="video-caption">動画：日野人げんき！体操（東京都日野市公式）</div>
+    <div class="video-caption">動画：日野人げんき！体操（東京都日野市公式・ショート版）</div>
 
     <div class="footer-note">
       ※ 個人情報は掲載せず、安心してご覧いただけるよう運用しています。
