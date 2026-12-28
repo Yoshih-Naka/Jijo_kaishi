@@ -487,17 +487,16 @@
 
   /* スマホでのMP4切れ・縦横比崩れ防止 */
   .video-wrap.is-mp4 {
-    aspect-ratio: auto;
+    aspect-ratio: 16 / 9;
     background: #1c1917;
   }
 
   .video-wrap.is-mp4 video {
     width: 100%;
-    height: auto;
-    max-height: 420px;
+    height: 100%;
+    max-height: none;
     object-fit: contain;
   }
-
   /* 縦型動画（YouTubeショート・9:16）用の標準クラス（横型16:9には影響しない） */
   .video-wrap.is-vertical {
     max-width: 340px;
