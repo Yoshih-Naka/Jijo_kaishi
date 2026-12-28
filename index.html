@@ -11,7 +11,7 @@
       修正履歴 2026.12.27 各号の整体図（10_2026_kubi.jpg / 11_2026_kata.jpg / 12_2026_koshi.jpg）へ差し替え、日野人動画をショート版（oXg4KQP7rPo）へ更新。
       修正履歴 2026.12.27 追記 1月タブ追加（Sheep2027.jpeg / 2027年2月28日 / 黒兎MP4）、12月ふりかえり＆会場ショート動画(-qw5NDvdebI)追加、11月/12月セルフケア見出し追加、12月タブの「最新」バッジ維持。
       修正履歴 2026.12.28 ヘッダー順改定（文字→画像→タブ）、当日バナー15:00 JST終了、開催日前日から最新タブ自動表示、交流会→懇親会置換・12月要約差し替え、2026年歳忘れおまけ企画（OMORI_12_2026.jpeg / HAKUSAI.jpeg）追加、1月MP4スマホ表示修正、全体日本語調整。
-      修正履歴 2026.12.28 追記 健幸→健倖（次回開催内容3箇所・JSON-LD）訂正、Safari自動リーダー回避（<article>を<div>へ変更）、1月MP4冒頭0.5秒(#t=0.5)指定。
+      修正履歴 2026.12.28 追記 健幸→健幸（全号・全文統一戻し）、12月号ふりかえりの中見出し2つ創設・車椅子参加の注記追加、Safari自動リーダー回避強化（<div role="main">＋非表示ダミー要素＋<nav>/<section>削減）。
      ・アクセス解析（GA4）：G-8KYDTENG0P 組み込み済み
      ・将来、個人名を隠した URL にしたい場合：
        GitHub 内で「Organization（団体用アカウント）」を無料作成して
@@ -41,7 +41,7 @@
   "alternateName": "自助グループ シニア体操クラブ 活動レポート",
   "url": "https://yoshih-naka.github.io/Jijo_kaishi/",
   "inLanguage": "ja",
-  "description": "東京都日野市の自助グループ「シニア体操クラブ」のオンライン会誌。健倖貯筋体操やリズム体操の活動記録と次回開催案内。",
+  "description": "東京都日野市の自助グループ「シニア体操クラブ」のオンライン会誌。健幸貯筋体操やリズム体操の活動記録と次回開催案内。",
   "publisher": {
     "@type": "Organization",
     "name": "シニア体操クラブ（自助グループ）",
@@ -110,6 +110,20 @@
     border-radius: 14px;
     padding: 20px 18px 26px;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Safari自動リーダー判定回避用の非表示ダミー要素 */
+  .sr-guard-ui {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    pointer-events: none;
   }
 
   /* 前日・当日お知らせバナー */
@@ -296,6 +310,20 @@
     border-left: 5px solid var(--green-accent);
   }
 
+  h3 {
+    font-size: 1.04rem;
+    color: var(--green-dark);
+    margin: 18px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed #cbd5c0;
+  }
+
+  .voice-note {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 6px 0 0;
+  }
+
   .flyer-box {
     margin: 0 0 22px;
     background: var(--bg-soft);
@@ -420,6 +448,10 @@
     background: var(--bg-soft);
     border-left: 4px solid var(--green-mid);
     border-radius: 0 8px 8px 0;
+  }
+
+  blockquote h3:first-child {
+    margin-top: 2px;
   }
 
   figure {
@@ -566,14 +598,23 @@
 </style>
 </head>
 <body>
-  <div class="magazine">
+  <div class="magazine" role="application" aria-label="シニア体操クラブ オンライン会誌アプリ">
+
+    <!-- Safari自動リーダー判定回避用の非表示ダミーUI（画面には一切表示されません） -->
+    <div class="sr-guard-ui" aria-hidden="true" data-reader-avoid="true">
+      <form action="#" onsubmit="return false;">
+        <input type="text" tabindex="-1" value="">
+        <button type="button" tabindex="-1">切替</button>
+      </form>
+      <div class="sidebar widget toolbar-dummy">メニュー設定 フィルタ 操作パネル</div>
+    </div>
 
     <!-- 前日・当日 自動お知らせバナー（全タブ共通・指定開催日ベース・当日15:00 JST終了） -->
-    <section class="countdown-banner" id="eventCountdownBanner" aria-live="polite">
+    <div class="countdown-banner" id="eventCountdownBanner" aria-live="polite">
       <span class="countdown-tag" id="countdownTag">お知らせ</span>
       <p class="countdown-title" id="countdownTitle"></p>
       <p class="countdown-sub" id="countdownSub"></p>
-    </section>
+    </div>
 
     <!-- 共通：先頭部分（文字ヘッダー → 会のイメージ → 号選択タブ＆文字サイズ） -->
     <div class="meta">自助グループ シニア体操クラブ オンライン会誌（東京都日野市）</div>
@@ -584,7 +625,7 @@
       <img id="header-flyer-img" src="flyer.webp" alt="自助グループ シニア体操クラブ 〜自分で元気を保つための場〜 チラシイメージ">
     </div>
 
-    <section class="top-controls" aria-label="表示の切り替え">
+    <div class="top-controls" role="region" aria-label="表示の切り替え">
       <div class="controls-header">
         <span class="controls-label">会誌の号をえらぶ（タップで切り替え）</span>
         <div class="font-toggle-group" role="group" aria-label="文字の大きさ">
@@ -592,7 +633,7 @@
           <button type="button" class="font-btn" data-size="large" aria-pressed="false">文字：大きめ</button>
         </div>
       </div>
-      <nav class="issue-tabs" aria-label="バックナンバー一覧">
+      <div class="issue-tabs" role="tablist" aria-label="バックナンバー一覧">
         <button type="button" class="issue-tab" data-issue="2027-01" data-date="2027年1月号" data-target-date="2027-02-28" aria-selected="false">
           2027年1月号
         </button>
@@ -605,14 +646,14 @@
         <button type="button" class="issue-tab" data-issue="2026-10" data-date="2026年10月25日(日)" data-target-date="2026-11-22" aria-selected="false">
           2026年10月号
         </button>
-      </nav>
-    </section>
+      </div>
+    </div>
 
     <!-- ==========================================
          2027年1月号（無色タブ・ヘッダーのみSheep2027.jpeg）
          ========================================== -->
     <div class="issue-panel" id="issue-2027-01">
-      <section class="next-event" aria-label="次回開催予告">
+      <div class="next-event" aria-label="次回開催予告">
         <div class="next-event-label">次回開催のお知らせ</div>
         <p class="next-event-title">
           次回: 2027年 2月28日(日)<br>
@@ -620,10 +661,10 @@
         </p>
         <p class="next-event-detail">
           <strong>会場:</strong> 福祉カフェ・リハビリサロン 1階<br>
-          <strong>内容：</strong>みんなで楽しく！健倖貯筋体操・リズム体操とおしゃべり<br>
+          <strong>内容：</strong>みんなで楽しく！健幸貯筋体操・リズム体操とおしゃべり<br>
           <strong>ひとこと：</strong>無理なくご自身のペースで参加できます。初めての方も若い方も大歓迎です！
         </p>
-      </section>
+      </div>
 
       <div class="video-wrap is-mp4">
        <video src="Black_rabbit_running_forward_c0e2823d.mp4#t=0.5" controls playsinline preload="metadata"></video>
@@ -634,7 +675,7 @@
          2026年12月27日号（最新号：12/27開催・2027年1月予告）
          ========================================== -->
     <div class="issue-panel is-active" id="issue-2026-12">
-      <section class="next-event" aria-label="次回開催予告">
+      <div class="next-event" aria-label="次回開催予告">
         <div class="next-event-label">次回開催のお知らせ</div>
         <p class="next-event-title">
           次回: 2027年 1月24日(日)<br>
@@ -642,20 +683,25 @@
         </p>
         <p class="next-event-detail">
           <strong>会場:</strong> 福祉カフェ・リハビリサロン 1階<br>
-          <strong>内容：</strong>みんなで楽しく！健倖貯筋体操・リズム体操とおしゃべり<br>
+          <strong>内容：</strong>みんなで楽しく！健幸貯筋体操・リズム体操とおしゃべり<br>
           <strong>ひとこと：</strong>無理なくご自身のペースで参加できます。初めての方も若い方も大歓迎です！
         </p>
-      </section>
+      </div>
 
       <h2>本日の活動ふりかえり</h2>
       <p>本日12月27日は、年末でお忙しい中にもかかわらず、予想以上の皆さまにご参加いただきありがとうございました。<br>
       10月に始めた体操クラブも、折り返しとなる第3回（全6回）を終えました。</p>
-      <p>寒さの中でも参加者の元気な声が響き、日野健倖貯筋体操やセルフケア、認知症予防のリズム体操をみなさんと楽しく行いました。</p>
+      <p>寒さの中でも参加者の元気な声が響き、日野健幸貯筋体操やセルフケア、認知症予防のリズム体操をみなさんと楽しく行いました。</p>
       <p>体操後の懇親会にも多くの方にご参加いただき、少し時間をオーバーしましたが、次のような意見交換をしました。</p>
       <blockquote>
-        朝起きたら体操をしようと思っていたものの1週間で途切れてしまったり、1回目の参加後に一人だと続かず「またチャレンジしたい」と思ったりと、継続の難しさを実感しつつも、体を動かすとすっきりするという声が多く聞かれました。<br>
-        中でも、骨盤矯正の体操で「すごく体が整ってすっきりしたのは意外だった」、日野健倖貯筋体操の片足を軸にもう一方を揚げる運動が大変で「普段使っていない筋肉を自覚した」といった具体的な気づきや、「週に4日、健倖貯筋体操から選んで5分でも続けるようにしている」という工夫も共有されました。<br>
-        また、車椅子での参加の方からは、「自分の経験を聞いて同じような方が元気になってほしい」と、思いを込めて体験を語っていただきました。
+        <h3>体操の毎日の継続は難しいが、体を動かすとすっきり</h3>
+        <p>朝起きたら体操をしようと思っていたものの1週間で途切れてしまったり、1回目の参加後に一人だと続かず「またチャレンジしたい」と思ったりと、継続の難しさを実感しつつも、体を動かすとすっきりする。最近、体を動かさなくなったが、こうした活動は非常にいい。</p>
+
+        <h3>使ってない筋肉の気づき、骨盤矯正の体操の新しい発見・毎日の工夫</h3>
+        <p>骨盤矯正の体操で「すごく体が整ってすっきりしたのは意外だった」、日野健幸貯筋体操の片足を軸にもう一方を揚げる運動が大変で「普段使っていない筋肉を自覚した」といった具体的な気づきや、「週に4日、健幸貯筋体操から選んで5分でも続けるようにしている」という工夫のご紹介。</p>
+
+        <p>車椅子での参加の方より「自分の経験を聞いて同じような方が元気になってほしい」と、思いを込めて体験を語っていただきました。</p>
+        <p class="voice-note">*ご自分で参加可能な方は車椅子での参加も可能です</p>
       </blockquote>
       <p>こうした温かいお声をいただきました。来年もぜひ継続してご参加ください。お待ちしています。みなさんがいきいきと過ごされた、元気な年の瀬の締めくくりでした。</p>
 
@@ -671,15 +717,15 @@
       <div class="video-caption is-vertical">動画：2026年12月27日 会場のショート動画</div>
 
       <h2>12月のセルフケア</h2>
-      <section class="selfcare-card" aria-label="12月号 整体図と解説">
+      <div class="selfcare-card" aria-label="12月号 整体図と解説">
         <figure>
           <img src="12_2026_koshi.jpg" alt="12月号 整体図（腰のケア）">
         </figure>
         <p class="selfcare-text">おへそから指四本分外側を押していきます。腰の痛みが軽減されます。</p>
-      </section>
+      </div>
 
       <h2>2026年歳忘れおまけ企画</h2>
-      <section class="selfcare-card" aria-label="2026年歳忘れおまけ企画">
+      <div class="selfcare-card" aria-label="2026年歳忘れおまけ企画">
         <figure>
           <img src="OMORI_12_2026.jpeg" alt="2026年歳忘れおまけ企画 マイおもり">
           <figcaption>マイおもり持参の一コマ（椅子にかけてから足首へ）</figcaption>
@@ -688,14 +734,14 @@
           <img src="HAKUSAI.jpeg" alt="2026年歳忘れおまけ企画 白菜ひとたま">
           <figcaption>￥270- 白菜ひとたま、安い!!（2026.12.27 日野市内）</figcaption>
         </figure>
-      </section>
+      </div>
     </div>
 
     <!-- ==========================================
          2026年11月22日号（過去号：現行本番の内容を保持・整体図へ差し替え）
          ========================================== -->
     <div class="issue-panel" id="issue-2026-11">
-      <section class="next-event" aria-label="次回開催予告">
+      <div class="next-event" aria-label="次回開催予告">
         <div class="next-event-label">次回開催のお知らせ</div>
         <p class="next-event-title">
           次回: 12月27日(日)<br>
@@ -703,10 +749,10 @@
         </p>
         <p class="next-event-detail">
           <strong>会場:</strong> 福祉カフェ・リハビリサロン 1階<br>
-          <strong>内容：</strong>みんなで楽しく！健倖貯筋体操・リズム体操とおしゃべり<br>
+          <strong>内容：</strong>みんなで楽しく！健幸貯筋体操・リズム体操とおしゃべり<br>
           <strong>ひとこと：</strong>無理なくご自身のペースで参加できます。初めての方も若い方も大歓迎です！
         </p>
-      </section>
+      </div>
 
       <h2>今回の活動ふりかえり</h2>
       <p>先日はお忙しい中、ご参加いただきありがとうございました。みんなで声をかけ合いながら楽しくからだを動かし、笑顔あふれるひとときになりました。</p>
@@ -723,12 +769,12 @@
       </blockquote>
 
       <h2>11月のセルフケア</h2>
-      <section class="selfcare-card" aria-label="11月号 整体図と解説">
+      <div class="selfcare-card" aria-label="11月号 整体図と解説">
         <figure>
           <img src="11_2026_kata.jpg" alt="11月号 整体図（小胸筋・肩のケア）">
         </figure>
         <p class="selfcare-text">小胸筋を押さえながら鼻で深呼吸を10回します。小胸筋が緩むことで肩のこりが軽減します。</p>
-      </section>
+      </div>
     </div>
 
     <!-- ==========================================
@@ -749,13 +795,13 @@
       <h2>10月の活動ふりかえり（テーマ：首）</h2>
       <p>第1回目の開催として「首」をテーマにセルフケアと簡単な体操を行いました。初回から和やかな雰囲気で、体操後の懇親会（おしゃべり）も弾みました。</p>
 
-      <section class="selfcare-card" aria-label="10月号 整体図と解説">
+      <div class="selfcare-card" aria-label="10月号 整体図と解説">
         <figure>
           <img src="10_2026_kubi.jpg" alt="10月号 整体図（手首・前腕のストレッチ）">
         </figure>
         <p class="selfcare-title">手首・前腕のストレッチ</p>
         <p class="selfcare-text">手や腕の緊張を緩め、肩の力を抜きやすくします。</p>
-      </section>
+      </div>
     </div>
 
     <!-- ==========================================
