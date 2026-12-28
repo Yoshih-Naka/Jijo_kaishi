@@ -10,6 +10,7 @@
       修正履歴 2026.12.24 検索対策（meta description / canonical / OGP / JSON-LD 構造化データ）を追加。
       修正履歴 2026.12.27 各号の整体図（10_2026_kubi.jpg / 11_2026_kata.jpg / 12_2026_koshi.jpg）へ差し替え、日野人動画をショート版（oXg4KQP7rPo）へ更新。
       修正履歴 2026.12.27 追記 1月タブ追加（Sheep2027.jpeg / 2027年2月28日 / 黒兎MP4）、12月ふりかえり＆会場ショート動画(-qw5NDvdebI)追加、11月/12月セルフケア見出し追加、12月タブの「最新」バッジ維持。
+      修正履歴 2026.12.28 ヘッダー順改定（文字→画像→タブ）、当日バナー15:00 JST終了、開催日前日から最新タブ自動表示、交流会→懇親会置換・12月要約差し替え、2026年歳忘れおまけ企画（OMORI_12_2026.jpeg / HAKUSAI.jpeg）追加、1月MP4スマホ表示修正、全体日本語調整。
      ・アクセス解析（GA4）：G-8KYDTENG0P 組み込み済み
      ・将来、個人名を隠した URL にしたい場合：
        GitHub 内で「Organization（団体用アカウント）」を無料作成して
@@ -484,6 +485,19 @@
     object-fit: cover;
   }
 
+  /* スマホでのMP4切れ・縦横比崩れ防止 */
+  .video-wrap.is-mp4 {
+    aspect-ratio: auto;
+    background: #1c1917;
+  }
+
+  .video-wrap.is-mp4 video {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+  }
+
   /* 縦型動画（YouTubeショート・9:16）用の標準クラス（横型16:9には影響しない） */
   .video-wrap.is-vertical {
     max-width: 340px;
@@ -554,14 +568,22 @@
 <body>
   <article class="magazine">
 
-    <!-- 前日・当日 自動お知らせバナー（全タブ共通・指定開催日ベース） -->
+    <!-- 前日・当日 自動お知らせバナー（全タブ共通・指定開催日ベース・当日15:00 JST終了） -->
     <section class="countdown-banner" id="eventCountdownBanner" aria-live="polite">
       <span class="countdown-tag" id="countdownTag">お知らせ</span>
       <p class="countdown-title" id="countdownTitle"></p>
       <p class="countdown-sub" id="countdownSub"></p>
     </section>
 
-    <!-- 最上部：シニア向け 号切り替えタブ＆文字サイズ調整 -->
+    <!-- 共通：先頭部分（文字ヘッダー → 会のイメージ → 号選択タブ＆文字サイズ） -->
+    <div class="meta">自助グループ シニア体操クラブ オンライン会誌（東京都日野市）</div>
+    <p class="issue-date" id="current-issue-date">2026年12月27日(日)</p>
+    <h1>シニア体操クラブ 活動レポート<br><span class="subtitle">〜自分で元気を保つための場〜</span></h1>
+
+    <div class="flyer-box" id="header-flyer-box">
+      <img id="header-flyer-img" src="flyer.webp" alt="自助グループ シニア体操クラブ 〜自分で元気を保つための場〜 チラシイメージ">
+    </div>
+
     <section class="top-controls" aria-label="表示の切り替え">
       <div class="controls-header">
         <span class="controls-label">会誌の号をえらぶ（タップで切り替え）</span>
@@ -571,34 +593,25 @@
         </div>
       </div>
       <nav class="issue-tabs" aria-label="バックナンバー一覧">
-        <button type="button" class="issue-tab is-active" data-issue="2027-01" data-date="2027年1月号" data-target-date="2027-01-24" aria-selected="true">
+        <button type="button" class="issue-tab" data-issue="2027-01" data-date="2027年1月号" data-target-date="2027-02-28" aria-selected="false">
           2027年1月号
         </button>
-        <button type="button" class="issue-tab" data-issue="2026-12" data-date="2026年12月27日(日)" data-target-date="2026-12-27" aria-selected="false">
+        <button type="button" class="issue-tab is-active" data-issue="2026-12" data-date="2026年12月27日(日)" data-target-date="2027-01-24" aria-selected="true">
           <span class="badge-latest">最新</span> 2026年12月号
         </button>
-        <button type="button" class="issue-tab" data-issue="2026-11" data-date="2026年11月22日(日)" data-target-date="2026-11-22" aria-selected="false">
+        <button type="button" class="issue-tab" data-issue="2026-11" data-date="2026年11月22日(日)" data-target-date="2026-12-27" aria-selected="false">
           2026年11月号
         </button>
-        <button type="button" class="issue-tab" data-issue="2026-10" data-date="2026年10月25日(日)" data-target-date="2026-10-25" aria-selected="false">
+        <button type="button" class="issue-tab" data-issue="2026-10" data-date="2026年10月25日(日)" data-target-date="2026-11-22" aria-selected="false">
           2026年10月号
         </button>
       </nav>
     </section>
 
-    <!-- 共通：先頭部分 -->
-    <div class="meta">自助グループ シニア体操クラブ オンライン会誌（東京都日野市）</div>
-    <p class="issue-date" id="current-issue-date">2027年1月号</p>
-    <h1>シニア体操クラブ 活動レポート<br><span class="subtitle">〜自分で元気を保つための場〜</span></h1>
-
-    <div class="flyer-box" id="header-flyer-box">
-      <img id="header-flyer-img" src="Sheep2027.jpeg" alt="2027年 羊の体操イラスト">
-    </div>
-
     <!-- ==========================================
          2027年1月号（無色タブ・ヘッダーのみSheep2027.jpeg）
          ========================================== -->
-    <div class="issue-panel is-active" id="issue-2027-01">
+    <div class="issue-panel" id="issue-2027-01">
       <section class="next-event" aria-label="次回開催予告">
         <div class="next-event-label">次回開催のお知らせ</div>
         <p class="next-event-title">
@@ -612,15 +625,15 @@
         </p>
       </section>
 
-      <div class="video-wrap">
-        <video src="Black_rabbit_running_forward_c0e2823d.mp4" controls playsinline preload="metadata"></video>
+      <div class="video-wrap is-mp4">
+        <video src="Black_rabbit_running_forward_c0e2823d.mp4" poster="Sheep2027.jpeg" controls playsinline preload="metadata"></video>
       </div>
     </div>
 
     <!-- ==========================================
          2026年12月27日号（最新号：12/27開催・2027年1月予告）
          ========================================== -->
-    <div class="issue-panel" id="issue-2026-12">
+    <div class="issue-panel is-active" id="issue-2026-12">
       <section class="next-event" aria-label="次回開催予告">
         <div class="next-event-label">次回開催のお知らせ</div>
         <p class="next-event-title">
@@ -635,15 +648,16 @@
       </section>
 
       <h2>本日の活動ふりかえり</h2>
-      <p>本日12月27日、年末の忙しい中にもかかわらず、予想以上の参加をいただきありがとうございました。<br>
-      10月に始めました体操クラブも折り返しの3回/全6回を終えました。</p>
-      <p>寒い中でしたが、参加者の元気な声とともに賑やかな日野健倖貯筋体操、セルフケア、認知症予防のリズム体操をみなさんと楽しみました。</p>
-      <p>体操後の交流会にもみなさまがご参加いただき、少し時間をオーバーすることになりましたが、次のような意見交換をしました。</p>
+      <p>本日12月27日は、年末でお忙しい中にもかかわらず、予想以上の皆さまにご参加いただきありがとうございました。<br>
+      10月に始めた体操クラブも、折り返しとなる第3回（全6回）を終えました。</p>
+      <p>寒さの中でも参加者の元気な声が響き、日野健倖貯筋体操やセルフケア、認知症予防のリズム体操をみなさんと楽しく行いました。</p>
+      <p>体操後の懇親会にも多くの方にご参加いただき、少し時間をオーバーしましたが、次のような意見交換をしました。</p>
       <blockquote>
-        朝起きたら体操をするつもりで一週間しか続かなかった。骨盤矯正の体操ですごく体が整い、すっきりしたのは意外だった。<br>
-        最近、動くことが少なくなっていたが、体操をしてすっきりした。週に4日、健倖貯筋体操の中から選んで5分でも体操を続けるようにしている。車椅子ですが、自分の経験を聞いて同じような方が元気になって欲しいと思って体験を話している。日野健倖貯筋体操の片足を軸にもう一方を揚げる運動が大変で、普段使っていない筋肉を自覚した。一回目に参加させてもらったが、一人だと結局続かずまたチャレンジしたい。
+        朝起きたら体操をしようと思っていたものの1週間で途切れてしまったり、1回目の参加後に一人だと続かず「またチャレンジしたい」と思ったりと、継続の難しさを実感しつつも、体を動かすとすっきりするという声が多く聞かれました。<br>
+        中でも、骨盤矯正の体操で「すごく体が整ってすっきりしたのは意外だった」、日野健倖貯筋体操の片足を軸にもう一方を揚げる運動が大変で「普段使っていない筋肉を自覚した」といった具体的な気づきや、「週に4日、健倖貯筋体操から選んで5分でも続けるようにしている」という工夫も共有されました。<br>
+        また、車椅子での参加の方からは、「自分の経験を聞いて同じような方が元気になってほしい」と、思いを込めて体験を語っていただきました。
       </blockquote>
-      <p>などの声をいただきました。来年も是非、継続して参加をして下さい。お待ちしています。本当にみなさんがいきいきと、元気な体操クラブの年の瀬の締めでした。</p>
+      <p>こうした温かいお声をいただきました。来年もぜひ継続してご参加ください。お待ちしています。みなさんがいきいきと過ごされた、元気な年の瀬の締めくくりでした。</p>
 
       <h2>2026.12.27 会場のショート動画</h2>
       <div class="video-wrap is-vertical">
@@ -661,7 +675,19 @@
         <figure>
           <img src="12_2026_koshi.jpg" alt="12月号 整体図（腰のケア）">
         </figure>
-        <p class="selfcare-text">おへそから指四本分外側を押していきます。腰の痛みが軽減されます</p>
+        <p class="selfcare-text">おへそから指四本分外側を押していきます。腰の痛みが軽減されます。</p>
+      </section>
+
+      <h2>2026年歳忘れおまけ企画</h2>
+      <section class="selfcare-card" aria-label="2026年歳忘れおまけ企画">
+        <figure>
+          <img src="OMORI_12_2026.jpeg" alt="2026年歳忘れおまけ企画 マイおもり">
+          <figcaption>マイおもり持参の一コマ（椅子にかけてから足首へ）</figcaption>
+        </figure>
+        <figure>
+          <img src="HAKUSAI.jpeg" alt="2026年歳忘れおまけ企画 白菜ひとたま">
+          <figcaption>￥270- 白菜ひとたま、安い!!（2026.12.27 日野市内）</figcaption>
+        </figure>
       </section>
     </div>
 
@@ -689,7 +715,7 @@
         <li>② 毎日やろうと思わず義務感をなくす</li>
         <li>③ 体操をしない日が出ても気にしない</li>
       </ul>
-      <p>などでした。皆さんはいかがですか？参考にしてみて下さい。</p>
+      <p>皆さまはいかがでしょうか。よろしければ参考にしてみてください。</p>
 
       <blockquote>
         「体操で左右の筋肉を使うと、使う筋肉が違うのでよい」「体操をした日は冷蔵庫のカレンダーにチェック」「マラソンの練習が3日坊主で罪悪感だったが今日のお話で勇気づけられた」「毎日できなくても気にしない」というお声もいただきました。<br>
@@ -701,7 +727,7 @@
         <figure>
           <img src="11_2026_kata.jpg" alt="11月号 整体図（小胸筋・肩のケア）">
         </figure>
-        <p class="selfcare-text">小胸筋を押さえながら鼻で深呼吸を10回します。小胸筋が緩むことにより肩のこりが軽減します</p>
+        <p class="selfcare-text">小胸筋を押さえながら鼻で深呼吸を10回します。小胸筋が緩むことで肩のこりが軽減します。</p>
       </section>
     </div>
 
@@ -721,14 +747,14 @@
       <div class="video-caption is-vertical">動画：2026年10月25日 シニア体操クラブ リズム体操</div>
 
       <h2>10月の活動ふりかえり（テーマ：首）</h2>
-      <p>第1回目の開催として「首」をテーマにセルフケアと簡単な体操を行いました。初回から和やかな雰囲気で、体操後のおしゃべりも弾みました。</p>
+      <p>第1回目の開催として「首」をテーマにセルフケアと簡単な体操を行いました。初回から和やかな雰囲気で、体操後の懇親会（おしゃべり）も弾みました。</p>
 
       <section class="selfcare-card" aria-label="10月号 整体図と解説">
         <figure>
           <img src="10_2026_kubi.jpg" alt="10月号 整体図（手首・前腕のストレッチ）">
         </figure>
         <p class="selfcare-title">手首・前腕のストレッチ</p>
-        <p class="selfcare-text">手や腕の緊張を緩め肩の力を抜きやすくします</p>
+        <p class="selfcare-text">手や腕の緊張を緩め、肩の力を抜きやすくします。</p>
       </section>
     </div>
 
@@ -783,6 +809,8 @@
       '2026-10': { src: 'flyer.webp', alt: '自助グループ シニア体操クラブ 〜自分で元気を保つための場〜 チラシイメージ' }
     };
 
+    var JST_OFFSET_MS = 9 * 60 * 60 * 1000;
+
     var tabs = document.querySelectorAll('.issue-tab');
     var panels = document.querySelectorAll('.issue-panel');
     var dateEl = document.getElementById('current-issue-date');
@@ -795,6 +823,17 @@
     var bannerTitleEl = document.getElementById('countdownTitle');
     var bannerSubEl = document.getElementById('countdownSub');
 
+    function getJstNowParts() {
+      var jstNow = new Date(Date.now() + JST_OFFSET_MS);
+      return {
+        year: jstNow.getUTCFullYear(),
+        month: jstNow.getUTCMonth(),
+        day: jstNow.getUTCDate(),
+        hour: jstNow.getUTCHours(),
+        minute: jstNow.getUTCMinutes()
+      };
+    }
+
     function getDayDiffFromToday(targetDateStr) {
       if (!targetDateStr) return null;
       var parts = targetDateStr.split('-');
@@ -802,11 +841,16 @@
       var y = parseInt(parts[0], 10);
       var m = parseInt(parts[1], 10) - 1;
       var d = parseInt(parts[2], 10);
-      var targetMidnight = new Date(y, m, d).getTime();
+      var targetMidnight = Date.UTC(y, m, d);
 
-      var now = new Date();
-      var todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      var nowJst = getJstNowParts();
+      var todayMidnight = Date.UTC(nowJst.year, nowJst.month, nowJst.day);
       return Math.round((targetMidnight - todayMidnight) / 86400000);
+    }
+
+    function isBeforeCutoffJst(cutoffHour) {
+      var nowJst = getJstNowParts();
+      return nowJst.hour < cutoffHour;
     }
 
     function updateCountdownBanner() {
@@ -815,8 +859,12 @@
       var matchedDiff = null;
       for (var i = 0; i < EVENT_DATES.length; i++) {
         var diff = getDayDiffFromToday(EVENT_DATES[i]);
-        if (diff === 0 || diff === 1) {
-          matchedDiff = diff;
+        if (diff === 1) {
+          matchedDiff = 1;
+          break;
+        }
+        if (diff === 0 && isBeforeCutoffJst(15)) {
+          matchedDiff = 0;
           break;
         }
       }
@@ -845,35 +893,54 @@
       });
     }
 
+    function selectIssue(issueKey) {
+      var targetTab = null;
+      tabs.forEach(function (t) {
+        if (t.getAttribute('data-issue') === issueKey) {
+          targetTab = t;
+        }
+      });
+      if (!targetTab) return;
+
+      var targetId = 'issue-' + issueKey;
+      var targetDate = targetTab.getAttribute('data-date');
+
+      tabs.forEach(function (t) {
+        var active = (t === targetTab);
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      panels.forEach(function (panel) {
+        var isTarget = (panel.id === targetId);
+        panel.classList.toggle('is-active', isTarget);
+        if (isTarget) {
+          activateLazyIframes(panel);
+        }
+      });
+
+      if (headerImgEl && HEADER_IMAGES[issueKey]) {
+        headerImgEl.src = HEADER_IMAGES[issueKey].src;
+        headerImgEl.alt = HEADER_IMAGES[issueKey].alt;
+      }
+
+      if (dateEl && targetDate) {
+        dateEl.textContent = targetDate;
+      }
+    }
+
+    function getDefaultIssueKey() {
+      var diffJan = getDayDiffFromToday('2027-01-24');
+      if (diffJan !== null && diffJan <= 1) {
+        return '2027-01';
+      }
+      return '2026-12';
+    }
+
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
         var issueKey = tab.getAttribute('data-issue');
-        var targetId = 'issue-' + issueKey;
-        var targetDate = tab.getAttribute('data-date');
-
-        tabs.forEach(function (t) {
-          var active = (t === tab);
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-
-        panels.forEach(function (panel) {
-          var isTarget = (panel.id === targetId);
-          panel.classList.toggle('is-active', isTarget);
-          if (isTarget) {
-            activateLazyIframes(panel);
-          }
-        });
-
-        if (headerImgEl && HEADER_IMAGES[issueKey]) {
-          headerImgEl.src = HEADER_IMAGES[issueKey].src;
-          headerImgEl.alt = HEADER_IMAGES[issueKey].alt;
-        }
-
-        if (dateEl && targetDate) {
-          dateEl.textContent = targetDate;
-        }
-
+        selectIssue(issueKey);
         updateCountdownBanner();
       });
     });
@@ -892,6 +959,7 @@
       });
     });
 
+    selectIssue(getDefaultIssueKey());
     updateCountdownBanner();
   })();
 </script>
