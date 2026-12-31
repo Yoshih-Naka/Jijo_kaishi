@@ -12,6 +12,7 @@
       修正履歴 2026.12.27 追記 1月タブ追加（Sheep2027.jpeg / 2027年2月28日 / 黒兎MP4）、12月ふりかえり＆会場ショート動画(-qw5NDvdebI)追加、11月/12月セルフケア見出し追加、12月タブの「最新」バッジ維持。
       修正履歴 2026.12.28 ヘッダー順改定（文字→画像→タブ）、当日バナー15:00 JST終了、開催日前日から最新タブ自動表示、交流会→懇親会置換・12月要約差し替え、2026年歳忘れおまけ企画（OMORI_12_2026.jpeg / HAKUSAI.jpeg）追加、1月MP4スマホ表示修正、全体日本語調整。
       修正履歴 2026.12.28 追記 健幸→健幸（全号・全文統一戻し）、12月号ふりかえりの中見出し2つ創設・車椅子参加の注記追加、Safari自動リーダー回避強化（<div role="main">＋非表示ダミー要素＋<nav>/<section>削減）。
+      修正履歴 2026.12.31 initSurvey()の開始日制限撤廃（1/1〜1/30表示・1/31以降停止）、surveyStatus-2027-01追加、三が日GIF初期src統一。
      ・アクセス解析（GA4）：G-8KYDTENG0P 組み込み済み
      ・将来、個人名を隠した URL にしたい場合：
        GitHub 内で「Organization（団体用アカウント）」を無料作成して
@@ -644,7 +645,7 @@
     <!-- 三が日 GIF バナー（2027-01-01〜01-03 AM/PM JST・別タブでアンケートへ遷移） -->
     <div class="ny-gif-banner" id="nyGifBanner" aria-live="polite">
       <a href="https://forms.gle/Zi7K3oU4KUMgGELY8" target="_blank" rel="noopener noreferrer" id="nyGifLink">
-        <img id="nyGifImg" src="01_01_AM(2).gif" alt="2027年 三が日 アンケート案内">
+        <img id="nyGifImg" src="01_01_AM%20(2).gif" alt="2027年 三が日 アンケート案内">
       </a>
     </div>
 
@@ -743,7 +744,7 @@
     </div>
 
     <!-- ==========================================
-         2027年1月号（1/1〜1/3三が日・1/4〜集計照会・1/23〜次回案内切替）
+         2027年1月号（1/1〜1/30集計照会・1/31終了・1/23〜次回案内切替）
          ========================================== -->
     <div class="issue-panel" id="issue-2027-01">
       <div class="next-event" aria-label="次回開催予告">
@@ -764,7 +765,8 @@
           <span>参照シート：アンケート集計_202701</span>
           <span class="survey-total-badge" id="surveyTotal-2027-01">総回答数：読込待ち</span>
         </div>
-        
+        <p class="survey-status-note" id="surveyStatus-2027-01">※集計データを読み込んでいます。</p>
+
         <h3>Q1. これまでのプログラム全体のご満足度</h3>
         <div class="q1-pie-wrap" id="q1PieWrap-2027-01"></div>
         <h3>Q2. 特に良かった点・印象に残っている内容（複数選択可）</h3>
@@ -1260,7 +1262,16 @@
         var v = Number(it.count || 0);
         var pct = denom ? ((v / denom) * 100).toFixed(1) : '0.0';
         var li = document.createElement('li');
-        li.innerHTML = '<span><i class="q1-dot" style="background:' + Q1_COLORS[i % Q1_COLORS.length] + '"></i>' + (it.label || '') + '</span><strong>' + pct + '%（' + v + '件）</strong>';
+        var span = document.createElement('span');
+        var dot = document.createElement('i');
+        dot.className = 'q1-dot';
+        dot.style.background = Q1_COLORS[i % Q1_COLORS.length];
+        span.appendChild(dot);
+        span.appendChild(document.createTextNode(it.label || ''));
+        var strong = document.createElement('strong');
+        strong.textContent = pct + '%（' + v + '件）';
+        li.appendChild(span);
+        li.appendChild(strong);
         legend.appendChild(li);
       });
       wrap.innerHTML = '';
@@ -1281,7 +1292,13 @@
         var wrap = document.createElement('div');
         wrap.className = 'survey-details';
         var lead = g.items.length ? g.items[0] : '現在、回答はありません。';
-        wrap.innerHTML = '<strong>' + g.title + '</strong><p style="margin:6px 0 8px;">' + lead + '</p>';
+        var titleEl = document.createElement('strong');
+        titleEl.textContent = g.title;
+        var leadP = document.createElement('p');
+        leadP.style.margin = '6px 0 8px';
+        leadP.textContent = lead;
+        wrap.appendChild(titleEl);
+        wrap.appendChild(leadP);
         var ul = document.createElement('ul');
         ul.className = 'survey-free-list';
         ul.style.display = 'none';
@@ -1304,7 +1321,7 @@
 
     function initSurvey() {
       var info = getJstInfo();
-      if (info.dateKey < '2027-01-04' || info.dateKey >= '2027-01-31') return;
+      if (info.dateKey >= '2027-01-31') return;
       var box = document.getElementById('surveyResultsBox-2027-01');
       if (box) box.style.display = 'block';
       var sep = GAS_ENDPOINT_URL.indexOf('?') === -1 ? '?' : '&';
@@ -1320,15 +1337,26 @@
           renderQ1(d.q1 || [], total);
           var q2 = document.getElementById('q2List-2027-01');
           if (q2 && Array.isArray(d.q2)) {
-            q2.innerHTML = d.q2.map(function (it) {
+            q2.innerHTML = '';
+            d.q2.forEach(function (it) {
               var v = Number(it.count || 0);
               var pct = total ? ((v / total) * 100).toFixed(1) : '0.0';
-              return '<li><span>' + (it.label || '') + '</span><strong>' + v + '件（' + pct + '%）</strong></li>';
-            }).join('');
+              var li = document.createElement('li');
+              var span = document.createElement('span');
+              span.textContent = it.label || '';
+              var strong = document.createElement('strong');
+              strong.textContent = v + '件（' + pct + '%）';
+              li.appendChild(span);
+              li.appendChild(strong);
+              q2.appendChild(li);
+            });
           }
           renderQ3Q5Common(d);
         })
-        .catch(function () {});
+        .catch(function () {
+          var status = document.getElementById('surveyStatus-2027-01');
+          if (status) status.textContent = '※集計データの取得に失敗しました。時間をおいて再読込してください。';
+        });
     }
 
     var jstInfo = getJstInfo();
