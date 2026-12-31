@@ -584,6 +584,31 @@
     text-align: left;
   }
 
+  .ny-gif-banner { display:none; margin:0 0 16px; border-radius:12px; border:2px solid #0284c7; overflow:hidden; }
+  .ny-gif-banner.is-visible { display:block; }
+  .ny-gif-banner img { display:block; width:100%; height:auto; }
+  .survey-banner { display:none; margin:0 0 16px; padding:14px 16px; border-radius:12px; border:2px solid #0284c7; background:#f0f9ff; color:#0c4a6e; }
+  .survey-banner.is-visible { display:block; }
+  .survey-banner-tag { display:inline-block; font-size:0.8rem; font-weight:bold; padding:2px 10px; border-radius:999px; background:#0284c7; color:#fff; margin-bottom:6px; }
+  .survey-banner-title { font-size:1.08rem; font-weight:bold; margin:0 0 8px; }
+  .survey-btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 18px; border-radius:10px; background:#0284c7; color:#fff; font-weight:bold; text-decoration:none; border:0; cursor:pointer; }
+  .survey-btn.is-cooldown { background:#64748b; }
+  .survey-cooldown-note { display:none; font-size:0.84rem; color:#475569; margin:8px 0 0; }
+  .survey-cooldown-note.is-visible { display:block; }
+  .survey-results-box { margin:18px 0 24px; padding:14px; background:var(--bg-soft); border:1px solid var(--border-soft); border-radius:12px; }
+  .survey-results-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-size:0.88rem; color:var(--text-muted); margin-bottom:10px; padding-bottom:6px; border-bottom:1px dashed #cbd5c0; }
+  .survey-total-badge { background:var(--green-dark); color:#fff; font-weight:bold; padding:2px 10px; border-radius:999px; }
+  .q1-pie-wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px; margin:10px 0 14px; }
+  .q1-pie-svg { width:180px; height:180px; }
+  .q1-legend { list-style:none; margin:0; padding:0; flex:1 1 200px; }
+  .q1-legend li { display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid #e7ece0; font-size:0.92rem; }
+  .q1-dot { width:11px; height:11px; border-radius:50%; display:inline-block; margin-right:6px; }
+  .survey-num-list { list-style:none; margin:6px 0 14px; padding:8px 12px; background:#fff; border:1px solid var(--border-soft); border-radius:8px; }
+  .survey-num-list li { display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px dashed #e5e9de; font-size:0.94rem; }
+  .survey-details { margin:10px 0; padding:12px; border:1px solid #cbd5c0; border-radius:10px; background:#fff; }
+  .survey-free-list { margin:0 0 8px; padding-left:1.2em; font-size:0.93rem; }
+  .survey-status-note { font-size:0.86rem; color:var(--text-muted); margin:6px 0; }
+  .next-event-tbd { display:inline-block; padding:2px 10px; border-radius:6px; background:#fef3c7; color:#92400e; font-weight:bold; }
   @media (max-width: 480px) {
     .magazine {
       padding: 16px 14px 22px;
@@ -616,6 +641,28 @@
       <p class="countdown-sub" id="countdownSub"></p>
     </div>
 
+    <!-- 三が日 GIF バナー（2027-01-01〜01-03 AM/PM JST・別タブでアンケートへ遷移） -->
+    <div class="ny-gif-banner" id="nyGifBanner" aria-live="polite">
+      <a href="https://forms.gle/Zi7K3oU4KUMgGELY8" target="_blank" rel="noopener noreferrer" id="nyGifLink">
+        <img id="nyGifImg" src="01_01_AM(2).gif" alt="2027年 三が日 アンケート案内">
+      </a>
+    </div>
+
+    <!-- 共通アンケートバナー（2027-01-01 0:00 JST〜1/30まで・1/31終了） -->
+    <div class="survey-banner" id="surveyBanner" aria-live="polite">
+      <span class="survey-banner-tag">アンケートのお願い</span>
+      <p class="survey-banner-title">今後のクラブの運営アンケート</p>
+      <a href="https://forms.gle/Zi7K3oU4KUMgGELY8" target="_blank" rel="noopener noreferrer" class="survey-btn" id="surveyLaunchBtn">
+        アンケートに回答する（Googleフォーム）
+      </a>
+      <button type="button" class="font-btn" id="surveyResultsToggleBtn" style="margin-left:8px;border:1px solid #cbd5c0;background:#ffffff;color:#2f5233;">
+        集計結果を見る
+      </button>
+      <p class="survey-cooldown-note" id="surveyCooldownNote">
+        ※連続送信防止のため、回答画面を開いてから5分間は再ボタン案内を待機中です。
+      </p>
+    </div>
+
     <!-- 共通：先頭部分（文字ヘッダー → 会のイメージ → 号選択タブ＆文字サイズ） -->
     <div class="meta">自助グループ シニア体操クラブ オンライン会誌（東京都日野市）</div>
     <p class="issue-date" id="current-issue-date">2026年12月27日(日)</p>
@@ -634,6 +681,12 @@
         </div>
       </div>
       <div class="issue-tabs" role="tablist" aria-label="バックナンバー一覧">
+        <button type="button" class="issue-tab" data-issue="2027-03" data-date="2027年3月28日" data-target-date="" aria-selected="false" style="display:none;">
+          2027年3月号
+        </button>
+        <button type="button" class="issue-tab" data-issue="2027-02" data-date="2027年2月号" data-target-date="2027-03-28" aria-selected="false" style="display:none;">
+          2027年2月号
+        </button>
         <button type="button" class="issue-tab" data-issue="2027-01" data-date="2027年1月号" data-target-date="2027-02-28" aria-selected="false">
           2027年1月号
         </button>
@@ -650,13 +703,53 @@
     </div>
 
     <!-- ==========================================
-         2027年1月号（無色タブ・ヘッダーのみSheep2027.jpeg）
+         2027年3月号（2/27新設・3/27「最新」・表記2027年3月28日）
+         ========================================== -->
+    <div class="issue-panel" id="issue-2027-03">
+      <div class="next-event" aria-label="次回開催予告">
+        <div class="next-event-label">次回開催のお知らせ</div>
+        <p class="next-event-title">次回: <span class="next-event-tbd">未定</span></p>
+        <p class="next-event-detail">
+          3月末で本クラブの実施予定プログラム（全6回）は修了となります。今後の予定については決まり次第お知らせします。
+        </p>
+      </div>
+      <div id="issue-2027-03-manga-slot" style="display:none;">
+        <h2>漫画動画</h2>
+        <div class="video-wrap is-mp4">
+          <video src="Black_rabbit_running_forward_c0e2823d.mp4#t=0.5" poster="Sheep2027.jpeg" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+      <div id="issue-2027-03-event-video-slot" aria-hidden="true" style="display:none;"></div>
+    </div>
+
+    <!-- ==========================================
+         2027年2月号（通常レイアウト・アンケート/集計なし・2月のセルフケア枠のみ）
+         ========================================== -->
+    <div class="issue-panel" id="issue-2027-02">
+      <div class="next-event" aria-label="次回開催予告">
+        <div class="next-event-label">次回開催のお知らせ</div>
+        <p class="next-event-title">
+          次回: 2027年 3月28日(日)<br>
+          <span class="next-event-time">14:00 ～ 15:30</span>
+        </p>
+        <p class="next-event-detail">
+          <strong>会場:</strong> 福祉カフェ・リハビリサロン 1階<br>
+          <strong>内容：</strong>みんなで楽しく！健幸貯筋体操・リズム体操とおしゃべり<br>
+          <strong>ひとこと：</strong>無理なくご自身のペースで参加できます。初めての方も若い方も大歓迎です！
+        </p>
+      </div>
+      <h2>2月のセルフケア</h2>
+      <div class="video-wrap is-mp4" aria-label="2月のセルフケア枠"></div>
+    </div>
+
+    <!-- ==========================================
+         2027年1月号（1/1〜1/3三が日・1/4〜集計照会・1/23〜次回案内切替）
          ========================================== -->
     <div class="issue-panel" id="issue-2027-01">
       <div class="next-event" aria-label="次回開催予告">
         <div class="next-event-label">次回開催のお知らせ</div>
-        <p class="next-event-title">
-          次回: 2027年 2月28日(日)<br>
+        <p class="next-event-title" id="jan-next-event-title">
+          次回: 2027年 1月24日(日)<br>
           <span class="next-event-time">14:00 ～ 15:30</span>
         </p>
         <p class="next-event-detail">
@@ -666,8 +759,17 @@
         </p>
       </div>
 
-      <div class="video-wrap is-mp4">
-       <video src="Black_rabbit_running_forward_c0e2823d.mp4#t=0.5" controls playsinline preload="metadata"></video>
+      <div class="survey-results-box" id="surveyResultsBox-2027-01" style="display:none;">
+        <div class="survey-results-meta">
+          <span>参照シート：アンケート集計_202701</span>
+          <span class="survey-total-badge" id="surveyTotal-2027-01">総回答数：読込待ち</span>
+        </div>
+        <p class="survey-status-note" id="surveyStatus-2027-01">※GAS（doGet?mode=prep_0210）から最新の集計結果を読み込みます。</p>
+        <h3>Q1. これまでのプログラム全体のご満足度</h3>
+        <div class="q1-pie-wrap" id="q1PieWrap-2027-01"></div>
+        <h3>Q2. 特に良かった点・印象に残っている内容（複数選択可）</h3>
+        <ul class="survey-num-list" id="q2List-2027-01"><li><span>集計データを準備中です</span><span class="survey-num-val">-</span></li></ul>
+        <div id="q3q5Common-2027-01"></div>
       </div>
     </div>
 
@@ -1005,8 +1107,236 @@
       });
     });
 
-    selectIssue(getDefaultIssueKey());
+    var SURVEY_URL = 'https://forms.gle/Zi7K3oU4KUMgGELY8';
+    var GAS_ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbwB7Frh4IBn-dLp1kYzoK8Xb3dt5ejCgDljHuYN5yfNU52_FV9APlkhqpFN_dmGFYT8BQ/exec';
+    var COOLDOWN_KEY = 'jijo_survey_last_click_ts';
+    var COOLDOWN_MS = 5 * 60 * 1000;
+    var NY_GIFS = {
+      '2027-01-01-AM': '01_01_AM(2).gif', '2027-01-01-PM': '01_01_PM(2).gif',
+      '2027-01-02-AM': '01_02_AM(2).gif', '2027-01-02-PM': '01_02_PM(2).gif',
+      '2027-01-03-AM': '01_03_AM(2).gif', '2027-01-03-PM': '01_03_PM(2).gif'
+    };
+    var Q1_COLORS = ['#2f5233', '#65a30d', '#cbd5c0', '#d97706', '#b91c1c'];
+
+    function getJstInfo() {
+      try {
+        var ny = (new URLSearchParams(window.location.search || '').get('ny') || '').trim();
+        var m = ny.match(/^(\d{4}-\d{2}-\d{2})-(AM|PM)$/i);
+        if (m) return { dateKey: m[1], slot: m[2].toUpperCase(), isOverride: true };
+        if (/^\d{4}-\d{2}-\d{2}$/.test(ny)) return { dateKey: ny, slot: 'AM', isOverride: true };
+      } catch (e) {}
+      var jst = new Date(Date.now() + JST_OFFSET_MS);
+      var dk = jst.getUTCFullYear() + '-' + String(jst.getUTCMonth() + 1).padStart(2, '0') + '-' + String(jst.getUTCDate()).padStart(2, '0');
+      return { dateKey: dk, slot: jst.getUTCHours() < 13 ? 'AM' : 'PM', isOverride: false };
+    }
+
+    function setLatestBadge(issueKey) {
+      tabs.forEach(function (t) {
+        var badge = t.querySelector('.badge-latest');
+        if (badge) badge.remove();
+        if (t.getAttribute('data-issue') === issueKey) {
+          var b = document.createElement('span');
+          b.className = 'badge-latest';
+          b.textContent = '最新';
+          t.insertBefore(b, t.firstChild);
+        }
+      });
+    }
+
+    function applySchedule(info) {
+      var dk = info.dateKey;
+      var tabFeb = document.querySelector('.issue-tab[data-issue="2027-02"]');
+      var tabMar = document.querySelector('.issue-tab[data-issue="2027-03"]');
+      if (tabFeb) tabFeb.style.display = (dk >= '2027-01-23') ? 'inline-flex' : 'none';
+      if (tabMar) tabMar.style.display = (dk >= '2027-02-27') ? 'inline-flex' : 'none';
+
+      if (dk >= '2027-01-08') {
+        HEADER_IMAGES['2027-01'] = { src: 'flyer.webp', alt: '自助グループ シニア体操クラブ 〜自分で元気を保つための場〜 チラシイメージ' };
+      }
+
+      var janTitle = document.getElementById('jan-next-event-title');
+      if (janTitle && dk >= '2027-01-23') {
+        janTitle.innerHTML = '次回: 2027年 2月28日(日)<br><span class="next-event-time">14:00 ～ 15:30</span>';
+      }
+
+      var latestKey = '2026-12';
+      if (dk >= '2027-03-27') latestKey = '2027-03';
+      else if (dk >= '2027-02-27') latestKey = '2027-02';
+      else if (dk >= '2027-01-01') latestKey = '2027-01';
+      setLatestBadge(latestKey);
+
+      var nyBox = document.getElementById('nyGifBanner');
+      var nyImg = document.getElementById('nyGifImg');
+      var gifFile = NY_GIFS[dk + '-' + info.slot];
+      if (nyBox && nyImg && gifFile && dk < '2027-01-31') {
+        nyImg.src = gifFile;
+        nyBox.classList.add('is-visible');
+      } else if (nyBox) {
+        nyBox.classList.remove('is-visible');
+      }
+
+      var surveyBox = document.getElementById('surveyBanner');
+      var showSurvey = (dk >= '2027-01-01' && dk < '2027-01-31');
+      if (surveyBox) surveyBox.classList.toggle('is-visible', showSurvey);
+
+      var mangaSlot = document.getElementById('issue-2027-03-manga-slot');
+      if (mangaSlot) mangaSlot.style.display = (dk >= '2027-02-27') ? 'block' : 'none';
+
+      var defaultIssue = getDefaultIssueKey();
+      if (dk >= '2027-03-27') defaultIssue = '2027-03';
+      else if (dk >= '2027-02-27') defaultIssue = '2027-02';
+      else if (dk >= '2027-01-01') defaultIssue = '2027-01';
+      return defaultIssue;
+    }
+
+    function updateCooldown() {
+      var btn = document.getElementById('surveyLaunchBtn');
+      var note = document.getElementById('surveyCooldownNote');
+      if (!btn || !note) return;
+      var last = 0;
+      try { last = parseInt(localStorage.getItem(COOLDOWN_KEY) || '0', 10) || 0; } catch (e) {}
+      var rem = COOLDOWN_MS - (Date.now() - last);
+      if (rem > 0) {
+        btn.classList.add('is-cooldown');
+        btn.textContent = 'アンケート回答画面を開く（待機目安：約' + Math.ceil(rem / 60000) + '分）';
+        note.classList.add('is-visible');
+      } else {
+        btn.classList.remove('is-cooldown');
+        btn.textContent = 'アンケートに回答する（Googleフォーム）';
+        note.classList.remove('is-visible');
+      }
+    }
+
+    var launchBtn = document.getElementById('surveyLaunchBtn');
+    if (launchBtn) {
+      launchBtn.addEventListener('click', function () {
+        try { localStorage.setItem(COOLDOWN_KEY, String(Date.now())); } catch (e) {}
+        setTimeout(updateCooldown, 200);
+      });
+    }
+
+    var resBtn = document.getElementById('surveyResultsToggleBtn');
+    if (resBtn) {
+      resBtn.addEventListener('click', function () {
+        selectIssue('2027-01');
+        var box = document.getElementById('surveyResultsBox-2027-01');
+        if (box) {
+          box.style.display = 'block';
+          box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    function renderQ1(items, total) {
+      var wrap = document.getElementById('q1PieWrap-2027-01');
+      if (!wrap) return;
+      var sum = items.reduce(function (a, b) { return a + Number(b.count || 0); }, 0);
+      var denom = sum || total || 0;
+      var svgNS = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 200 200');
+      svg.setAttribute('class', 'q1-pie-svg');
+      var angle = -Math.PI / 2;
+      items.forEach(function (it, i) {
+        var v = Number(it.count || 0);
+        if (!v || !denom) return;
+        var a = (v / denom) * Math.PI * 2;
+        var x1 = 100 + 80 * Math.cos(angle), y1 = 100 + 80 * Math.sin(angle);
+        angle += a;
+        var x2 = 100 + 80 * Math.cos(angle), y2 = 100 + 80 * Math.sin(angle);
+        var path = document.createElementNS(svgNS, 'path');
+        path.setAttribute('d', 'M100 100 L' + x1 + ' ' + y1 + ' A80 80 0 ' + (a > Math.PI ? 1 : 0) + ' 1 ' + x2 + ' ' + y2 + ' Z');
+        path.setAttribute('fill', Q1_COLORS[i % Q1_COLORS.length]);
+        path.setAttribute('stroke', '#fff');
+        path.setAttribute('stroke-width', '2');
+        svg.appendChild(path);
+      });
+      var hole = document.createElementNS(svgNS, 'circle');
+      hole.setAttribute('cx', '100'); hole.setAttribute('cy', '100'); hole.setAttribute('r', '38'); hole.setAttribute('fill', '#fff');
+      svg.appendChild(hole);
+      var legend = document.createElement('ul');
+      legend.className = 'q1-legend';
+      items.forEach(function (it, i) {
+        var v = Number(it.count || 0);
+        var pct = denom ? ((v / denom) * 100).toFixed(1) : '0.0';
+        var li = document.createElement('li');
+        li.innerHTML = '<span><i class="q1-dot" style="background:' + Q1_COLORS[i % Q1_COLORS.length] + '"></i>' + (it.label || '') + '</span><strong>' + pct + '%（' + v + '件）</strong>';
+        legend.appendChild(li);
+      });
+      wrap.innerHTML = '';
+      wrap.appendChild(svg);
+      wrap.appendChild(legend);
+    }
+
+    function renderQ3Q5Common(data) {
+      var box = document.getElementById('q3q5Common-2027-01');
+      if (!box) return;
+      box.innerHTML = '';
+      var groups = [
+        { title: 'Q3. 3月の修了後、今後の活動のご希望', items: (data.q3 || []).map(function (it) { return (it.label || '') + '：' + Number(it.count || 0) + '件'; }) },
+        { title: 'Q4. 今後の活動で取り上げてほしいテーマ・ご要望', items: (data.q4 || []).slice().reverse().map(function (s) { return String(s || '').trim().slice(0, 50); }).filter(Boolean) },
+        { title: 'Q5. これまでのプログラムへのご感想・運営へのメッセージ', items: (data.q5 || []).slice().reverse().map(function (s) { return String(s || '').trim().slice(0, 50); }).filter(Boolean) }
+      ];
+      groups.forEach(function (g) {
+        var wrap = document.createElement('div');
+        wrap.className = 'survey-details';
+        var lead = g.items.length ? g.items[0] : '現在、回答はありません。';
+        wrap.innerHTML = '<strong>' + g.title + '</strong><p style="margin:6px 0 8px;">' + lead + '</p>';
+        var ul = document.createElement('ul');
+        ul.className = 'survey-free-list';
+        ul.style.display = 'none';
+        g.items.slice(1).forEach(function (t) {
+          var li = document.createElement('li'); li.textContent = t; ul.appendChild(li);
+        });
+        wrap.appendChild(ul);
+        if (g.items.length > 1) {
+          var moreBtn = document.createElement('button');
+          moreBtn.type = 'button'; moreBtn.className = 'survey-btn'; moreBtn.textContent = '続きを見る';
+          var closeBtn = document.createElement('button');
+          closeBtn.type = 'button'; closeBtn.className = 'font-btn'; closeBtn.textContent = '▲ 閉じる'; closeBtn.style.display = 'none'; closeBtn.style.marginLeft = '8px';
+          moreBtn.onclick = function () { ul.style.display = 'block'; moreBtn.style.display = 'none'; closeBtn.style.display = 'inline-block'; };
+          closeBtn.onclick = function () { ul.style.display = 'none'; closeBtn.style.display = 'none'; moreBtn.style.display = 'inline-flex'; moreBtn.focus(); };
+          wrap.appendChild(moreBtn); wrap.appendChild(closeBtn);
+        }
+        box.appendChild(wrap);
+      });
+    }
+
+    function initSurvey() {
+      var info = getJstInfo();
+      if (info.dateKey < '2027-01-04' || info.dateKey >= '2027-01-31') return;
+      var box = document.getElementById('surveyResultsBox-2027-01');
+      if (box) box.style.display = 'block';
+      var sep = GAS_ENDPOINT_URL.indexOf('?') === -1 ? '?' : '&';
+      fetch(GAS_ENDPOINT_URL + sep + 'mode=prep_0210', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || d.ok === false) return;
+          var total = Number(d.total || 0);
+          var badge = document.getElementById('surveyTotal-2027-01');
+          var status = document.getElementById('surveyStatus-2027-01');
+          if (badge) badge.textContent = '総回答数：' + total + '件';
+          if (status) status.textContent = '※アンケート集計_202701 から最新データを反映しました。';
+          renderQ1(d.q1 || [], total);
+          var q2 = document.getElementById('q2List-2027-01');
+          if (q2 && Array.isArray(d.q2)) {
+            q2.innerHTML = d.q2.map(function (it) {
+              var v = Number(it.count || 0);
+              var pct = total ? ((v / total) * 100).toFixed(1) : '0.0';
+              return '<li><span>' + (it.label || '') + '</span><strong>' + v + '件（' + pct + '%）</strong></li>';
+            }).join('');
+          }
+          renderQ3Q5Common(d);
+        })
+        .catch(function () {});
+    }
+
+    var jstInfo = getJstInfo();
+    var initialIssue = applySchedule(jstInfo);
+    selectIssue(initialIssue);
+    updateCooldown();
     updateCountdownBanner();
+    initSurvey();
   })();
 </script>
 </body>
