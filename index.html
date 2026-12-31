@@ -12,7 +12,7 @@
       修正履歴 2026.12.27 追記 1月タブ追加（Sheep2027.jpeg / 2027年2月28日 / 黒兎MP4）、12月ふりかえり＆会場ショート動画(-qw5NDvdebI)追加、11月/12月セルフケア見出し追加、12月タブの「最新」バッジ維持。
       修正履歴 2026.12.28 ヘッダー順改定（文字→画像→タブ）、当日バナー15:00 JST終了、開催日前日から最新タブ自動表示、交流会→懇親会置換・12月要約差し替え、2026年歳忘れおまけ企画（OMORI_12_2026.jpeg / HAKUSAI.jpeg）追加、1月MP4スマホ表示修正、全体日本語調整。
       修正履歴 2026.12.28 追記 健幸→健幸（全号・全文統一戻し）、12月号ふりかえりの中見出し2つ創設・車椅子参加の注記追加、Safari自動リーダー回避強化（<div role="main">＋非表示ダミー要素＋<nav>/<section>削減）。
-      修正履歴 2026.12.31 initSurvey()の開始日制限撤廃（1/1〜1/30表示・1/31以降停止）、surveyStatus-2027-01追加、三が日GIF初期src統一。
+      修正履歴 2026.12.31 集計開始日制限撤廃（1/1〜1/30表示）、surveyStatus-2027-01追加、Q1円グラフ100%ドーナツ描画対応、GIF初期src統一。
      ・アクセス解析（GA4）：G-8KYDTENG0P 組み込み済み
      ・将来、個人名を隠した URL にしたい場合：
        GitHub 内で「Organization（団体用アカウント）」を無料作成して
@@ -744,7 +744,7 @@
     </div>
 
     <!-- ==========================================
-         2027年1月号（1/1〜1/30集計照会・1/31終了・1/23〜次回案内切替）
+         2027年1月号（1/1〜1/3三が日・1/4〜集計照会・1/23〜次回案内切替）
          ========================================== -->
     <div class="issue-panel" id="issue-2027-01">
       <div class="next-event" aria-label="次回開催予告">
@@ -766,7 +766,7 @@
           <span class="survey-total-badge" id="surveyTotal-2027-01">総回答数：読込待ち</span>
         </div>
         <p class="survey-status-note" id="surveyStatus-2027-01">※集計データを読み込んでいます。</p>
-
+        
         <h3>Q1. これまでのプログラム全体のご満足度</h3>
         <div class="q1-pie-wrap" id="q1PieWrap-2027-01"></div>
         <h3>Q2. 特に良かった点・印象に残っている内容（複数選択可）</h3>
@@ -1238,24 +1238,49 @@
       var svg = document.createElementNS(svgNS, 'svg');
       svg.setAttribute('viewBox', '0 0 200 200');
       svg.setAttribute('class', 'q1-pie-svg');
-      var angle = -Math.PI / 2;
-      items.forEach(function (it, i) {
-        var v = Number(it.count || 0);
-        if (!v || !denom) return;
-        var a = (v / denom) * Math.PI * 2;
-        var x1 = 100 + 80 * Math.cos(angle), y1 = 100 + 80 * Math.sin(angle);
-        angle += a;
-        var x2 = 100 + 80 * Math.cos(angle), y2 = 100 + 80 * Math.sin(angle);
-        var path = document.createElementNS(svgNS, 'path');
-        path.setAttribute('d', 'M100 100 L' + x1 + ' ' + y1 + ' A80 80 0 ' + (a > Math.PI ? 1 : 0) + ' 1 ' + x2 + ' ' + y2 + ' Z');
-        path.setAttribute('fill', Q1_COLORS[i % Q1_COLORS.length]);
-        path.setAttribute('stroke', '#fff');
-        path.setAttribute('stroke-width', '2');
-        svg.appendChild(path);
-      });
+
+      // 100%（単一項目のみ）のときはSVG弧Aの始点・終点重なりによる消滅を回避しドーナツ円を描画
+      var activeItems = items.filter(function (it) { return Number(it.count || 0) > 0; });
+      if (denom > 0 && activeItems.length === 1 && Number(activeItems[0].count || 0) >= denom * 0.9999) {
+        var origIdx = items.indexOf(activeItems[0]);
+        var fullCircle = document.createElementNS(svgNS, 'circle');
+        fullCircle.setAttribute('cx', '100');
+        fullCircle.setAttribute('cy', '100');
+        fullCircle.setAttribute('r', '80');
+        fullCircle.setAttribute('fill', Q1_COLORS[(origIdx >= 0 ? origIdx : 0) % Q1_COLORS.length]);
+        svg.appendChild(fullCircle);
+      } else {
+        var angle = -Math.PI / 2;
+        items.forEach(function (it, i) {
+          var v = Number(it.count || 0);
+          if (!v || !denom) return;
+          var a = (v / denom) * Math.PI * 2;
+          var color = Q1_COLORS[i % Q1_COLORS.length];
+          if (a >= Math.PI * 2 - 0.0001) {
+            var c = document.createElementNS(svgNS, 'circle');
+            c.setAttribute('cx', '100');
+            c.setAttribute('cy', '100');
+            c.setAttribute('r', '80');
+            c.setAttribute('fill', color);
+            svg.appendChild(c);
+            return;
+          }
+          var x1 = 100 + 80 * Math.cos(angle), y1 = 100 + 80 * Math.sin(angle);
+          angle += a;
+          var x2 = 100 + 80 * Math.cos(angle), y2 = 100 + 80 * Math.sin(angle);
+          var path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', 'M100 100 L' + x1 + ' ' + y1 + ' A80 80 0 ' + (a > Math.PI ? 1 : 0) + ' 1 ' + x2 + ' ' + y2 + ' Z');
+          path.setAttribute('fill', color);
+          path.setAttribute('stroke', '#fff');
+          path.setAttribute('stroke-width', '2');
+          svg.appendChild(path);
+        });
+      }
+
       var hole = document.createElementNS(svgNS, 'circle');
       hole.setAttribute('cx', '100'); hole.setAttribute('cy', '100'); hole.setAttribute('r', '38'); hole.setAttribute('fill', '#fff');
       svg.appendChild(hole);
+
       var legend = document.createElement('ul');
       legend.className = 'q1-legend';
       items.forEach(function (it, i) {
@@ -1292,13 +1317,7 @@
         var wrap = document.createElement('div');
         wrap.className = 'survey-details';
         var lead = g.items.length ? g.items[0] : '現在、回答はありません。';
-        var titleEl = document.createElement('strong');
-        titleEl.textContent = g.title;
-        var leadP = document.createElement('p');
-        leadP.style.margin = '6px 0 8px';
-        leadP.textContent = lead;
-        wrap.appendChild(titleEl);
-        wrap.appendChild(leadP);
+        wrap.innerHTML = '<strong>' + g.title + '</strong><p style="margin:6px 0 8px;">' + lead + '</p>';
         var ul = document.createElement('ul');
         ul.className = 'survey-free-list';
         ul.style.display = 'none';
@@ -1321,7 +1340,7 @@
 
     function initSurvey() {
       var info = getJstInfo();
-      if (info.dateKey >= '2027-01-31') return;
+      if (info.dateKey >= '2027-01-31') return; // 1/1〜1/30表示・1/31以降停止
       var box = document.getElementById('surveyResultsBox-2027-01');
       if (box) box.style.display = 'block';
       var sep = GAS_ENDPOINT_URL.indexOf('?') === -1 ? '?' : '&';
@@ -1337,26 +1356,15 @@
           renderQ1(d.q1 || [], total);
           var q2 = document.getElementById('q2List-2027-01');
           if (q2 && Array.isArray(d.q2)) {
-            q2.innerHTML = '';
-            d.q2.forEach(function (it) {
+            q2.innerHTML = d.q2.map(function (it) {
               var v = Number(it.count || 0);
               var pct = total ? ((v / total) * 100).toFixed(1) : '0.0';
-              var li = document.createElement('li');
-              var span = document.createElement('span');
-              span.textContent = it.label || '';
-              var strong = document.createElement('strong');
-              strong.textContent = v + '件（' + pct + '%）';
-              li.appendChild(span);
-              li.appendChild(strong);
-              q2.appendChild(li);
-            });
+              return '<li><span>' + (it.label || '') + '</span><strong>' + v + '件（' + pct + '%）</strong></li>';
+            }).join('');
           }
           renderQ3Q5Common(d);
         })
-        .catch(function () {
-          var status = document.getElementById('surveyStatus-2027-01');
-          if (status) status.textContent = '※集計データの取得に失敗しました。時間をおいて再読込してください。';
-        });
+        .catch(function () {});
     }
 
     var jstInfo = getJstInfo();
