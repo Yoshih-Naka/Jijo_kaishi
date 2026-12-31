@@ -12,7 +12,7 @@
       修正履歴 2026.12.27 追記 1月タブ追加（Sheep2027.jpeg / 2027年2月28日 / 黒兎MP4）、12月ふりかえり＆会場ショート動画(-qw5NDvdebI)追加、11月/12月セルフケア見出し追加、12月タブの「最新」バッジ維持。
       修正履歴 2026.12.28 ヘッダー順改定（文字→画像→タブ）、当日バナー15:00 JST終了、開催日前日から最新タブ自動表示、交流会→懇親会置換・12月要約差し替え、2026年歳忘れおまけ企画（OMORI_12_2026.jpeg / HAKUSAI.jpeg）追加、1月MP4スマホ表示修正、全体日本語調整。
       修正履歴 2026.12.28 追記 健幸→健幸（全号・全文統一戻し）、12月号ふりかえりの中見出し2つ創設・車椅子参加の注記追加、Safari自動リーダー回避強化（<div role="main">＋非表示ダミー要素＋<nav>/<section>削減）。
-      修正履歴 2026.12.31 集計開始日制限撤廃（1/1〜1/30表示）、surveyStatus-2027-01追加、Q1円グラフ100%ドーナツ描画対応、GIF初期src統一。
+      修正履歴 2026.12.31 集計開始日制限撤廃（1/1〜1/30表示）、surveyStatus-2027-01追加、Q1円グラフ100%ドーナツ描画対応、GIF初期src統一、Q4/Q5自由記述の正規化＆折りたたみ対応。
      ・アクセス解析（GA4）：G-8KYDTENG0P 組み込み済み
      ・将来、個人名を隠した URL にしたい場合：
        GitHub 内で「Organization（団体用アカウント）」を無料作成して
@@ -1152,6 +1152,7 @@
       if (tabFeb) tabFeb.style.display = (dk >= '2027-01-23') ? 'inline-flex' : 'none';
       if (tabMar) tabMar.style.display = (dk >= '2027-02-27') ? 'inline-flex' : 'none';
 
+      // SPEC-23: 1/8 0:00 JST以降は1月号ヘッダーを羊イラストから通常チラシへ差し替え
       if (dk >= '2027-01-08') {
         HEADER_IMAGES['2027-01'] = { src: 'flyer.webp', alt: '自助グループ シニア体操クラブ 〜自分で元気を保つための場〜 チラシイメージ' };
       }
@@ -1308,31 +1309,86 @@
       var box = document.getElementById('q3q5Common-2027-01');
       if (!box) return;
       box.innerHTML = '';
+      function normalizeFreeItems(raw) {
+        if (!Array.isArray(raw)) return [];
+        return raw.map(function (entry) {
+          if (entry && typeof entry === 'object') {
+            var txt = entry.text || entry.comment || entry.value || entry.label || '';
+            return String(txt).trim().slice(0, 50);
+          }
+          return String(entry || '').trim().slice(0, 50);
+        }).filter(Boolean);
+      }
+
       var groups = [
-        { title: 'Q3. 3月の修了後、今後の活動のご希望', items: (data.q3 || []).map(function (it) { return (it.label || '') + '：' + Number(it.count || 0) + '件'; }) },
-        { title: 'Q4. 今後の活動で取り上げてほしいテーマ・ご要望', items: (data.q4 || []).slice().reverse().map(function (s) { return String(s || '').trim().slice(0, 50); }).filter(Boolean) },
-        { title: 'Q5. これまでのプログラムへのご感想・運営へのメッセージ', items: (data.q5 || []).slice().reverse().map(function (s) { return String(s || '').trim().slice(0, 50); }).filter(Boolean) }
+        {
+          title: 'Q3. 3月の修了後、今後の活動のご希望',
+          items: (data.q3 || []).map(function (it) { return (it.label || '') + '：' + Number(it.count || 0) + '件'; }),
+          emptyText: '現在、回答はありません。'
+        },
+        {
+          title: 'Q4. 今後の活動で取り上げてほしいテーマ・ご要望',
+          items: normalizeFreeItems(data.q4).slice().reverse(),
+          emptyText: '現在、自由記述の回答はありません。'
+        },
+        {
+          title: 'Q5. これまでのプログラムへのご感想・運営へのメッセージ',
+          items: normalizeFreeItems(data.q5).slice().reverse(),
+          emptyText: '現在、自由記述の回答はありません。'
+        }
       ];
+
       groups.forEach(function (g) {
         var wrap = document.createElement('div');
         wrap.className = 'survey-details';
-        var lead = g.items.length ? g.items[0] : '現在、回答はありません。';
-        wrap.innerHTML = '<strong>' + g.title + '</strong><p style="margin:6px 0 8px;">' + lead + '</p>';
-        var ul = document.createElement('ul');
-        ul.className = 'survey-free-list';
-        ul.style.display = 'none';
-        g.items.slice(1).forEach(function (t) {
-          var li = document.createElement('li'); li.textContent = t; ul.appendChild(li);
-        });
-        wrap.appendChild(ul);
-        if (g.items.length > 1) {
+
+        var titleEl = document.createElement('strong');
+        titleEl.textContent = g.title;
+        wrap.appendChild(titleEl);
+
+        var leadP = document.createElement('p');
+        leadP.style.margin = '6px 0 8px';
+        leadP.textContent = g.items.length ? g.items[0] : g.emptyText;
+        wrap.appendChild(leadP);
+
+        var rest = g.items.slice(1);
+        if (rest.length > 0) {
+          // Q3/Q4/Q5共通：2件目以降を折りたたみリストに格納し、先頭フォーカス復帰に対応
+          var ul = document.createElement('ul');
+          ul.className = 'survey-free-list';
+          ul.style.display = 'none';
+          rest.forEach(function (t) {
+            var li = document.createElement('li');
+            li.textContent = t;
+            ul.appendChild(li);
+          });
+          wrap.appendChild(ul);
+
           var moreBtn = document.createElement('button');
-          moreBtn.type = 'button'; moreBtn.className = 'survey-btn'; moreBtn.textContent = '続きを見る';
+          moreBtn.type = 'button';
+          moreBtn.className = 'survey-btn';
+          moreBtn.textContent = '続きを見る';
+
           var closeBtn = document.createElement('button');
-          closeBtn.type = 'button'; closeBtn.className = 'font-btn'; closeBtn.textContent = '▲ 閉じる'; closeBtn.style.display = 'none'; closeBtn.style.marginLeft = '8px';
-          moreBtn.onclick = function () { ul.style.display = 'block'; moreBtn.style.display = 'none'; closeBtn.style.display = 'inline-block'; };
-          closeBtn.onclick = function () { ul.style.display = 'none'; closeBtn.style.display = 'none'; moreBtn.style.display = 'inline-flex'; moreBtn.focus(); };
-          wrap.appendChild(moreBtn); wrap.appendChild(closeBtn);
+          closeBtn.type = 'button';
+          closeBtn.className = 'font-btn';
+          closeBtn.textContent = '▲ 閉じる';
+          closeBtn.style.display = 'none';
+          closeBtn.style.marginLeft = '8px';
+
+          moreBtn.onclick = function () {
+            ul.style.display = 'block';
+            moreBtn.style.display = 'none';
+            closeBtn.style.display = 'inline-block';
+          };
+          closeBtn.onclick = function () {
+            ul.style.display = 'none';
+            closeBtn.style.display = 'none';
+            moreBtn.style.display = 'inline-flex';
+            moreBtn.focus();
+          };
+          wrap.appendChild(moreBtn);
+          wrap.appendChild(closeBtn);
         }
         box.appendChild(wrap);
       });
@@ -1377,3 +1433,4 @@
 </script>
 </body>
 </html>
+index_20261231_slim-v3.html を表示しています。
